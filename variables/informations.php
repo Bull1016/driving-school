@@ -53,3 +53,27 @@ $funfacts = [
     'happy_customers' => '1000',
     'instructors_experience' => '10',
 ];
+
+$testimonials = [
+    [
+        'image' => 'assets/images/resource/author-1.jpg',
+        'name' => 'John Doe',
+        'location' => 'California, USA',
+        'rating' => '4',
+        'description' => 'Dolor sitam consectetur sed adipisicing <br> eiusmod tempor cididunt laboret dolors <br> magn aliquat enim sed minim veniam eu <br> nostrud lorem ipsum dolor.',
+    ],
+    [
+        'image' => 'assets/images/resource/author-1.jpg',
+        'name' => 'John Doe',
+        'location' => 'California, USA',
+        'rating' => '4',
+        'description' => 'Dolor sitam consectetur sed adipisicing <br> eiusmod tempor cididunt laboret dolors <br> magn aliquat enim sed minim veniam eu <br> nostrud lorem ipsum dolor.',
+    ],
+    [
+        'image' => 'assets/images/resource/author-1.jpg',
+        'name' => 'John Doe',
+        'location' => 'California, USA',
+        'rating' => '4',
+        'description' => 'Dolor sitam consectetur sed adipisicing <br> eiusmod tempor cididunt laboret dolors <br> magn aliquat enim sed minim veniam eu <br> nostrud lorem ipsum dolor.',
+    ],
+];

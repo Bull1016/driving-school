@@ -61,4 +61,6 @@ return [
     'choose_a_course_with_right_package' => 'Choisissez un cours avec le bon package',
     'start_your_course_with_our_instructors' => 'Commencez votre cours avec nos instructeurs',
     'pass_your_road_test_get_license' => 'Passez votre test de route et obtenez votre permis',
+    'what_our_clients_are_saying' => 'Ce que disent nos clients',
+    'customer_testimonials' => 'Avis des clients',
 ];

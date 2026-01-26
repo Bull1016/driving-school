@@ -61,4 +61,6 @@ return [
     'choose_a_course_with_right_package' => 'Choose a Course With Right Package',
     'start_your_course_with_our_instructors' => 'Start Your Course With Our Instructors',
     'pass_your_road_test_get_license' => 'Pass Your Road Test & Get License',
+    'what_our_clients_are_saying' => 'What Our Clients Are Saying',
+    'customer_testimonials' => 'Customer Testimonials',
 ];
