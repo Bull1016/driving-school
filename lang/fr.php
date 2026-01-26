@@ -18,4 +18,11 @@ return [
     'driving_lessons_for_adults' => 'Cours de conduite pour adultes',
     'driving_lessons_for_seniors' => 'Cours de conduite pour seniors',
     'close_preloader' => 'Fermer le préchargeur',
+    'monday' => 'Lundi',
+    'tuesday' => 'Mardi',
+    'wednesday' => 'Mercredi',
+    'thursday' => 'Jeudi',
+    'friday' => 'Vendredi',
+    'saturday' => 'Samedi',
+    'sunday' => 'Dimanche',
 ];

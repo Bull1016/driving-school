@@ -1,5 +1,5 @@
 <?php require_once 'i18n.php'; ?>
-<?php require_once 'main-informations.php'; ?>
+<?php require_once 'variables/main-informations.php'; ?>
 
 <!DOCTYPE html>
 <html lang="<?php echo $currentLang; ?>">
@@ -41,25 +41,24 @@
 
         <!-- Main Header -->
         <header class="main-header header-style-one">
-
             <!-- Header Top -->
             <div class="header-top">
                 <div class="auto-container">
                     <div class="inner-container">
                         <div class="left-column">
                             <ul class="contact-info">
-                                <li><a href="mailto:needhelp@company.com"><i class="pe-7s-paper-plane"></i>72 Main Drive, Calibry, FL</a></li>
-                                <li><a href="tel:928886660000"><i class="pe-7s-mail-open"></i>learn.to.drive@drivega.com</a></li>
-                                <li><i class="pe-7s-clock"></i>Mon - Fri : 9:00am to 7:00pm</li>
+                                <li><a href="<?php echo $locationLinkOnMaps; ?>" target="_blank"><i class="pe-7s-paper-plane"></i><?php echo $location; ?></a></li>
+                                <li><a href="mailto:<?php echo $email; ?>"><i class="pe-7s-mail-open"></i><?php echo $email; ?></a></li>
+                                <li><a href="tel:<?php echo $phoneNumber; ?>"><i class="pe-7s-call"></i><?php echo $phoneNumber; ?></a></li>
+                                <li><i class="pe-7s-clock"></i><?php echo $availableAt; ?></li>
                             </ul>
                         </div>
                         <div class="right-column">
                             <ul class="social-icon">
-                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
+                                <li><a href="<?php echo $socialLinks['facebook']; ?>"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="<?php echo $socialLinks['twitter']; ?>"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="<?php echo $socialLinks['instagram']; ?>"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="<?php echo $socialLinks['linkedin']; ?>"><i class="fab fa-linkedin-in"></i></a></li>
                             </ul>
                         </div>
                     </div>

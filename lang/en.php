@@ -18,4 +18,11 @@ return [
     'driving_lessons_for_adults' => 'Driving Lessons For Adults',
     'driving_lessons_for_seniors' => 'Driving Lessons For Seniors',
     'close_preloader' => 'Close Preloader',
+    'monday' => 'Monday',
+    'tuesday' => 'Tuesday',
+    'wednesday' => 'Wednesday',
+    'thursday' => 'Thursday',
+    'friday' => 'Friday',
+    'saturday' => 'Saturday',
+    'sunday' => 'Sunday',
 ];
