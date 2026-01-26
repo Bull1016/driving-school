@@ -286,11 +286,11 @@
                                 <div class="sub-title"><?php echo __("learn_to_drive_safely"); ?></div>
                                 <h2><?php echo __("we_are_an_experienced_school"); ?></h2>
                             </div>
-                            <div class="text">Nunc quam arcu, pretium quis quam sed, laoreet efficitur liquam volutpat. lobortis sem consequat consequat imperdiet. In nulla sed viverraut loremut tetur diam nunc bibendum imperdiets. Lorem ipsum dolor sit amet, consec isicing elit eiusmod tempor incididunt labore do consequat. </div>
+                            <!-- <div class="text">Nunc quam arcu, pretium quis quam sed, laoreet efficitur liquam volutpat. lobortis sem consequat consequat imperdiet. In nulla sed viverraut loremut tetur diam nunc bibendum imperdiets. Lorem ipsum dolor sit amet, consec isicing elit eiusmod tempor incididunt labore do consequat. </div> -->
                             <div class="bottom-content">
-                                <h4>Offering Special weekend <br>Classes, Book Your’s Today!</h4>
+                                <h4><?php echo __("book_an_appointment_today"); ?></h4>
                                 <div class="contact-number">
-                                    <a href="tel:+1(700)3330088"><i class="fa fa-phone-volume"></i> +1 (700) 333 0088</a>
+                                    <a href="tel:<?php echo $phoneNumber; ?>"><i class="fa fa-phone-volume"></i> <?php echo $phoneNumber; ?></a>
                                 </div>
                             </div>
                         </div>

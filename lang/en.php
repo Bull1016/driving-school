@@ -27,4 +27,5 @@ return [
     'friday' => 'Friday',
     'saturday' => 'Saturday',
     'sunday' => 'Sunday',
+    'book_an_appointment_today' => 'Book your lesson today!',
 ];

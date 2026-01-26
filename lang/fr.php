@@ -27,4 +27,5 @@ return [
     'friday' => 'Vendredi',
     'saturday' => 'Samedi',
     'sunday' => 'Dimanche',
+    'book_an_appointment_today' => 'Réservez votre cours dès aujourd\'hui !',
 ];
