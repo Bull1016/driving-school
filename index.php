@@ -60,46 +60,12 @@
         <!-- End Driving Courses section -->
 
         <!-- Feature banner section -->
-        <?php include 'partials/feature.php'; ?>
+        <?php include 'partials/feature-banner.php'; ?>
         <!-- End Feature banner section -->
 
         <!-- Driving info section -->
-        <section class="driving-info-section">
-            <div class="traffic-cone" data-parallax='{"y": 30}'><img src="assets/images/resource/image-8.jpg" alt=""></div>
-            <div class="auto-container">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="image-block">
-                            <div class="image" data-parallax='{"x": 50}'><img src="assets/images/resource/image-7.jpg" alt=""></div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="content-block">
-                            <div class="sec-title mb-20">
-                                <div class="sub-title">countless benefits of drivega</div>
-                                <h2>Modern Technologies <br> For Much Easier Driving</h2>
-                            </div>
-                            <div class="text mb-30">Nunc quam arcu, pretium quis quam sed, laoreet efficitur aliquam volutpat. lobortis sem consequat consequat imperdiet. In nulla sed viverraut loremut tetur diam nunc bibendum sed imperdiets. </div>
-                            <div class="icon-box">
-                                <div class="icon"><img src="assets/images/icons/icon-7.png" alt=""></div>
-                                <div class="content">
-                                    <h4>Learn from Experienced Teachers</h4>
-                                    <div class="text">Kaoreet efficitur leo. Aliquam volutpa lobortis sem consequat consequat imperdiet. In nulla sed viverraut loremut.</div>
-                                </div>
-                            </div>
-                            <div class="icon-box">
-                                <div class="icon"><img src="assets/images/icons/icon-8.png" alt=""></div>
-                                <div class="content">
-                                    <h4>Covering All Aspects of Safe Driving</h4>
-                                    <div class="text">Kaoreet efficitur leo. Aliquam volutpa lobortis sem consequat consequat imperdiet. In nulla sed viverraut loremut.</div>
-                                </div>
-                            </div>
-                            <div class="link-btn"><a href="highway-drive.html" class="theme-btn btn-style-one style-three"><span>Join Our Driving Course </span></a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <?php include 'partials/driving-info.php'; ?>
+        <!-- End Driving info section -->
 
         <!-- Funfacts Section -->
         <section class="funfacts-section">

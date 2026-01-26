@@ -34,4 +34,9 @@ return [
     'license_a_to_f_description' => 'Comprehensive training for obtaining category A to F licenses, with personalized support.',
     'helps_clients_to_pass_test' => 'Helps Clients To Pass Test',
     'earn_a_license_on_the_first_try' => 'Earn a License On The First Try',
+    'countless_benefits_of' => 'Countless Benefits Of',
+    'modern_technologies' => 'Modern Technologies',
+    'for_much_easier_driving' => 'For Much Easier Driving',
+    'learn_from_experienced_teachers' => 'Learn from Experienced Teachers',
+    'covering_all_aspects_of_safe_driving' => 'Covering All Aspects of Safe Driving',
 ];

@@ -34,4 +34,9 @@ return [
     'license_a_to_f_description' => 'Formation complète pour l\'obtention des permis de catégorie A à F, avec un accompagnement personnalisé.',
     'helps_clients_to_pass_test' => 'Aide les clients à réussir leurs examens',
     'earn_a_license_on_the_first_try' => 'Obtenez votre permis du premier coup',
+    'countless_benefits_of' => 'Nombreux avantages de',
+    'modern_technologies' => 'Technologies modernes',
+    'for_much_easier_driving' => 'Pour une conduite beaucoup plus facile',
+    'learn_from_experienced_teachers' => 'Apprendre de professeurs expérimentés',
+    'covering_all_aspects_of_safe_driving' => 'Couvrant tous les aspects de la conduite sécuritaire',    
 ];
