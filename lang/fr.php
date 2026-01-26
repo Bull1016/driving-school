@@ -7,7 +7,7 @@ return [
     'blog' => 'Blog',
     'contact' => 'Contact',
     'learn_to_drive_call_us' => 'Appelez-nous',
-    'helping_you_to_make_yourself_an_expert_driver' => 'Vous aider à devenir un conducteur expert',
+    'helping_you_to_make_yourself_an_expert_driver' => 'Vous aider à devenir un meilleur conducteur',
     'get_enrolled' => 'S\'inscrire',
     'learn_more' => 'En savoir plus',
     'individually_tailored_driving_programs' => 'Programmes de conduite personnalisés basés sur vos compétences',
