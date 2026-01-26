@@ -28,7 +28,7 @@ return [
     'saturday' => 'Saturday',
     'sunday' => 'Sunday',
     'book_an_appointment_today' => 'Book your lesson today!',
-    'our_courses_text' => 'Our training courses help people of all ages to acquire <br> licensed the experience aute irure dolor incly reprehend <br> erit cepteur sint cat cupidatat non proident.',
+    'our_courses_text' => 'Our driving courses help people of all ages to acquire <br> the experience and skills needed to become confident and responsible drivers.',
     'instructor' => 'Instructor',
     'license_a_to_f' => 'License A to F',
     'license_a_to_f_description' => 'Comprehensive training for obtaining category A to F licenses, with personalized support.',
@@ -39,4 +39,8 @@ return [
     'for_much_easier_driving' => 'For Much Easier Driving',
     'learn_from_experienced_teachers' => 'Learn from Experienced Teachers',
     'covering_all_aspects_of_safe_driving' => 'Covering All Aspects of Safe Driving',
+    'passing_rate' => 'Passing Rate',
+    'happy_customers' => 'Happy Customers',
+    'instructors_experience' => 'Instructor\'s Experience',
+    'years' => 'Years',
 ];

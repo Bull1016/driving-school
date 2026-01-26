@@ -47,3 +47,9 @@ $courses = [
         'link' => '#'
     ]
 ];
+
+$funfacts = [
+    'passing_rate' => '97',
+    'happy_customers' => '1000',
+    'instructors_experience' => '10',
+];

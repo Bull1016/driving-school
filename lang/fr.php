@@ -38,5 +38,9 @@ return [
     'modern_technologies' => 'Technologies modernes',
     'for_much_easier_driving' => 'Pour une conduite beaucoup plus facile',
     'learn_from_experienced_teachers' => 'Apprendre de professeurs expérimentés',
-    'covering_all_aspects_of_safe_driving' => 'Couvrant tous les aspects de la conduite sécuritaire',    
+    'covering_all_aspects_of_safe_driving' => 'Couvrant tous les aspects de la conduite sécuritaire',
+    'passing_rate' => 'Taux de réussite',
+    'happy_customers' => 'Clients satisfaits',
+    'instructors_experience' => 'Expérience des instructeurs',
+    'years' => 'ans'
 ];

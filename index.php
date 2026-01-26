@@ -1,4 +1,7 @@
+<!-- Get user browser language -->
 <?php require_once 'i18n.php'; ?>
+
+<!-- Get others variables -->
 <?php require_once 'variables/informations.php'; ?>
 
 <!DOCTYPE html>
@@ -23,8 +26,6 @@
     <!-- Responsive -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
 </head>
 
 <body>
@@ -68,58 +69,8 @@
         <!-- End Driving info section -->
 
         <!-- Funfacts Section -->
-        <section class="funfacts-section">
-            <div class="auto-container">
-                <div class="row">
-                    <!--Column-->
-                    <div class="column counter-column col-lg-4 col-md-6">
-                        <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                            <div class="icon-outer">
-                                <div class="icon"><img src="assets/images/icons/icon-9.png" alt=""></div>
-                                <div class="hover-icon"><img src="assets/images/icons/icon-9.png" alt=""></div>
-                            </div>
-                            <div class="content">
-                                <div class="count-outer count-box">
-                                    <span class="count-text" data-speed="3000" data-stop="98">0</span><span>%</span>
-                                </div>
-                                <div class="text">Our Driving Test <br> Passing Rate</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--Column-->
-                    <div class="column counter-column col-lg-4 col-md-6">
-                        <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                            <div class="icon-outer">
-                                <div class="icon"><img src="assets/images/icons/icon-10.png" alt=""></div>
-                                <div class="hover-icon"><img src="assets/images/icons/icon-10.png" alt=""></div>
-                            </div>
-                            <div class="content">
-                                <div class="count-outer count-box">
-                                    <span class="count-text" data-speed="3000" data-stop="450">0</span><span>+</span>
-                                </div>
-                                <div class="text">Happy Customers <br> Nationwide</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!--Column-->
-                    <div class="column counter-column col-lg-4 col-md-6">
-                        <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
-                            <div class="icon-outer">
-                                <div class="icon"><img src="assets/images/icons/icon-11.png" alt=""></div>
-                                <div class="hover-icon"><img src="assets/images/icons/icon-11.png" alt=""></div>
-                            </div>
-                            <div class="content">
-                                <div class="count-outer count-box">
-                                    <span class="count-text" data-speed="3000" data-stop="6">0</span><span>Yrs</span>
-                                </div>
-                                <div class="text">Our Instructor’s <br> Teaching Experience</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+        <?php include 'partials/funfacts.php'; ?>
+        <!-- End Funfacts Section -->
 
         <!-- Info form section -->
         <section class="info-form-section" style="background-image: url(assets/images/background/bg-2.jpg);">

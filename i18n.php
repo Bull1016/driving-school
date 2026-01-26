@@ -10,7 +10,7 @@ function getBrowserLanguage()
 }
 
 // $currentLang = getBrowserLanguage();
-$currentLang = 'frh';
+$currentLang = 'fr';
 $availableLangs = ['en', 'fr'];
 
 if (!in_array($currentLang, $availableLangs)) {
