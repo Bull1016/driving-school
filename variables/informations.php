@@ -12,8 +12,10 @@ $socialLinks = [
     'linkedin' => '#',
     'twitter' => '#'
 ];
+$description = "";
 
 $logoLink = "assets/images/logo.png";
+$logoLinkWhite = "assets/images/logo-2.png";
 
 $courses = [
     [

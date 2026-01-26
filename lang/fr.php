@@ -6,6 +6,7 @@ return [
     'pages' => 'Pages',
     'blog' => 'Blog',
     'contact' => 'Contact',
+    'contact_us' => 'Contactez-nous',
     'learn_to_drive_call_us' => 'Appelez-nous',
     'helping_you_to_make_yourself_an_expert_driver' => 'Vous aider à devenir un meilleur conducteur',
     'get_enrolled' => 'S\'inscrire',
@@ -63,4 +64,8 @@ return [
     'pass_your_road_test_get_license' => 'Passez votre test de route et obtenez votre permis',
     'what_our_clients_are_saying' => 'Ce que disent nos clients',
     'customer_testimonials' => 'Avis des clients',
+    'helpline_24_7' => 'Helpline 24/7',
+    'all_rights_reserved' => 'Tous droits réservés',
+    'sitemap' => 'Plan du site',
+    'terms_and_conditions' => 'Conditions générales',
 ];

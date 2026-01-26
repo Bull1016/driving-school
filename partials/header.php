@@ -13,10 +13,7 @@
                 </div>
                 <div class="right-column">
                     <ul class="social-icon">
-                        <li><a href="<?php echo $socialLinks['facebook']; ?>"><i class="fab fa-facebook-f"></i></a></li>
-                        <li><a href="<?php echo $socialLinks['twitter']; ?>"><i class="fab fa-twitter"></i></a></li>
-                        <li><a href="<?php echo $socialLinks['instagram']; ?>"><i class="fab fa-instagram"></i></a></li>
-                        <li><a href="<?php echo $socialLinks['linkedin']; ?>"><i class="fab fa-linkedin-in"></i></a></li>
+                        <?php include "./partials/social.php"; ?>
                     </ul>
                 </div>
             </div>
@@ -97,10 +94,7 @@
             <!--Social Links-->
             <div class="social-links">
                 <ul class="clearfix">
-                    <li><a href="<?php echo $socialLinks['facebook']; ?>"><span class="fab fa-facebook-square"></span></a></li>
-                    <li><a href="<?php echo $socialLinks['twitter']; ?>"><span class="fab fa-twitter"></span></a></li>
-                    <li><a href="<?php echo $socialLinks['instagram']; ?>"><span class="fab fa-instagram"></span></a></li>
-                    <li><a href="<?php echo $socialLinks['linkedin']; ?>"><span class="fab fa-linkedin"></span></a></li>
+                    <?php include "./partials/social.php"; ?>
                 </ul>
             </div>
         </nav>
