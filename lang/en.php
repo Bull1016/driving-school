@@ -1,0 +1,20 @@
+<?php
+return [
+    'home' => 'Home',
+    'company' => 'Company',
+    'our_courses' => 'Our Courses',
+    'pages' => 'Pages',
+    'blog' => 'Blog',
+    'contact' => 'Contact',
+    'learn_to_drive_call_us' => 'Learn To Drive? Call us',
+    'helping_you_to_make_yourself_an_expert_driver' => 'Helping You To Make Yourself An Expert Driver',
+    'get_enrolled' => 'Get Enrolled',
+    'learn_more' => 'Learn More',
+    'individually_tailored_driving_programs' => 'Individually Tailored Driving Programs Based On Skills',
+    'learn_to_drive_safely' => 'Learn to drive safely',
+    'we_are_an_experienced_school' => 'We’re an Experienced, Trustworthy, Reliable & Friendly Driving School',
+    'our_educational_driving_courses' => 'Our Educational Driving Courses For All Ages',
+    'driving_lessons_for_teens' => 'Driving Lessons For Teens',
+    'driving_lessons_for_adults' => 'Driving Lessons For Adults',
+    'driving_lessons_for_seniors' => 'Driving Lessons For Seniors',
+];

@@ -1,0 +1,20 @@
+<?php
+return [
+    'home' => 'Accueil',
+    'company' => 'Entreprise',
+    'our_courses' => 'Nos Cours',
+    'pages' => 'Pages',
+    'blog' => 'Blog',
+    'contact' => 'Contact',
+    'learn_to_drive_call_us' => 'Apprendre à conduire ? Appelez-nous',
+    'helping_you_to_make_yourself_an_expert_driver' => 'Vous aider à devenir un conducteur expert',
+    'get_enrolled' => 'S\'inscrire',
+    'learn_more' => 'En savoir plus',
+    'individually_tailored_driving_programs' => 'Programmes de conduite personnalisés basés sur vos compétences',
+    'learn_to_drive_safely' => 'Apprendre à conduire en toute sécurité',
+    'we_are_an_experienced_school' => 'Nous sommes une auto-école expérimentée, fiable et amicale',
+    'our_educational_driving_courses' => 'Nos cours de conduite éducatifs pour tous les âges',
+    'driving_lessons_for_teens' => 'Cours de conduite pour adolescents',
+    'driving_lessons_for_adults' => 'Cours de conduite pour adultes',
+    'driving_lessons_for_seniors' => 'Cours de conduite pour seniors',
+];
