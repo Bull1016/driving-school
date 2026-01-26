@@ -14,3 +14,36 @@ $socialLinks = [
 ];
 
 $logoLink = "assets/images/logo.png";
+
+$courses = [
+    [
+        'title' => __('license_a_to_f'),
+        'description' => __('license_a_to_f_description'),
+        'price' => '$45 - $170',
+        'priceImage' => 'assets/images/resource/image-6.jpg',
+        'image' => 'assets/images/resource/image-3.jpg',
+        'instructor' => 'James Thomas',
+        'instructorImage' => 'assets/images/resource/author-1.jpg',
+        'link' => '#'
+    ],
+    [
+        'title' => 'Automatic Car Lessons',
+        'description' => 'Sunt culpa qui officia desl mollit anim est laborum. Sed perspiciatis un omnis iste natus error sit voluptatem.',
+        'price' => '$25 - $60',
+        'priceImage' => 'assets/images/resource/image-6.jpg',
+        'image' => 'assets/images/resource/image-4.jpg',
+        'instructor' => 'James Thomas',
+        'instructorImage' => 'assets/images/resource/author-1.jpg',
+        'link' => '#'
+    ],
+    [
+        'title' => 'For International Drivers',
+        'description' => 'Sunt culpa qui officia desl mollit anim est laborum. Sed perspiciatis un omnis iste natus error sit voluptatem.',
+        'price' => '$80 - $210',
+        'priceImage' => 'assets/images/resource/image-6.jpg',
+        'image' => 'assets/images/resource/image-5.jpg',
+        'instructor' => 'James Thomas',
+        'instructorImage' => 'assets/images/resource/author-1.jpg',
+        'link' => '#'
+    ]
+];

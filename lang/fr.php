@@ -28,4 +28,8 @@ return [
     'saturday' => 'Samedi',
     'sunday' => 'Dimanche',
     'book_an_appointment_today' => 'Réservez votre cours dès aujourd\'hui !',
+    'our_courses_text' => 'Nos cours de conduite aident les personnes de tous âges à acquérir <br> l\'expérience et les compétences nécessaires pour devenir des conducteurs confiants et responsables.',
+    'instructor' => 'Instructeur',
+    'license_a_to_f' => 'Permis A à F',
+    'license_a_to_f_description' => 'Formation complète pour l\'obtention des permis de catégorie A à F, avec un accompagnement personnalisé.',
 ];

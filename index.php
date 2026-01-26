@@ -305,21 +305,20 @@
             <div class="auto-container">
                 <div class="top-content row m-0 justify-content-between align-items-center">
                     <div class="sec-title light">
-                        <div class="sub-title">instructors help you succeed </div>
+                        <div class="sub-title"><?php echo __("our_courses"); ?></div>
                         <h2><?php echo __("our_educational_driving_courses"); ?></h2>
                     </div>
-                    <div class="text">Our training courses help people of all ages to acquire <br> licensed the experience aute irure dolor incly reprehend <br> erit cepteur sint cat cupidatat non proident. </div>
+                    <div class="text"><?php echo __("our_courses_text"); ?></div>
                 </div>
                 <!--Project Tabs-->
                 <div class="project-tab">
-
                     <div class="tab-btns-box">
                         <!--Tabs Header-->
                         <div class="tabs-header">
                             <ul class="project-tab-btns clearfix">
-                                <li class="p-tab-btn" data-tab="#p-tab-1"><?php echo __("driving_lessons_for_teens"); ?></li>
-                                <li class="p-tab-btn active-btn" data-tab="#p-tab-2"><?php echo __("driving_lessons_for_adults"); ?></li>
-                                <li class="p-tab-btn" data-tab="#p-tab-3"><?php echo __("driving_lessons_for_seniors"); ?></li>
+                                <!-- <li class="p-tab-btn active-btn" data-tab="#p-tab-1"><?php echo __("driving_lessons_for_teens"); ?></li> -->
+                                <!-- <li class="p-tab-btn" data-tab="#p-tab-2"><?php echo __("driving_lessons_for_adults"); ?></li> -->
+                                <!-- <li class="p-tab-btn" data-tab="#p-tab-3"><?php echo __("driving_lessons_for_seniors"); ?></li> -->
                             </ul>
                         </div>
                     </div>
@@ -327,218 +326,34 @@
                         <!--Tabs Content-->
                         <div class="p-tabs-content">
                             <!--Project Tab / Active Tab-->
-                            <div class="p-tab" id="p-tab-1">
-                                <div class="row row-10">
-                                    <div class="theme_carousel owl-theme owl-carousel" data-options='{"loop": true, "margin": 0, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true, "autoplayTimeout": 6000, "smartSpeed": 1000, "responsive":{ "0" :{ "items": "1" }, "600" :{ "items" : "1" }, "768" :{ "items" : "2" } , "992":{ "items" : "3" }, "1200":{ "items" : "3" }}}'>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-3.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="highway-drive.html">Highway Driving Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
+                            <div class="p-tab active-tab" id="p-tab-1">
+                                <div class="row theme_carousel owl-theme owl-carousel" data-options='{"loop": true, "margin": 0, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true, "autoplayTimeout": 6000, "smartSpeed": 1000, "responsive":{ "0" :{ "items": "1" }, "600" :{ "items" : "1" }, "768" :{ "items" : "2" } , "992":{ "items" : "3" }, "1200":{ "items" : "3" }}}'>
+                                        <?php foreach ($courses as $course) { ?>
+                                            <div class="col-lg-12 course-block">
+                                                <div class="inner-box">
+                                                    <div class="image"><img src="<?php echo $course['image']; ?>" alt=""></div>
+                                                    <div class="lower-content">
+                                                        <h4><a href="<?php echo $course['link']; ?>"><?php echo $course['title']; ?></a></h4>
+                                                        <div class="text"><?php echo $course['description']; ?></div>
+                                                        <div class="course-info">
+                                                            <div class="instructor">
+                                                                <div class="thumb"><img src="<?php echo $course['instructorImage']; ?>" alt=""></div>
+                                                                <h5><?php echo $course['instructor']; ?></h5>
+                                                                <div class="designation"><?php echo __("instructor"); ?></div>
+                                                            </div>
+                                                            <div class="price">
+                                                                <div class="thumb"><img src="<?php echo $course['priceImage']; ?>" alt=""></div>
+                                                                <h5><?php echo $course['price']; ?></h5>
+                                                            </div>
                                                         </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $45 - $170</h5>
-                                                        </div>
+                                                        <!-- <div class="link-btn"><a href="automatic-car-pack.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div> -->
                                                     </div>
-                                                    <div class="link-btn"><a href="highway-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-4.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="automatic-car-pack.html">Automatic Car Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $25 - $60</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="automatic-car-pack.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-5.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="international-drive.html">For International Drivers</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $80 - $210</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="international-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <?php } ?>
                                     </div>
                                 </div>
                             </div>
-
-                            <!--Project Tab-->
-                            <div class="p-tab active-tab" id="p-tab-2">
-                                <div class="row row-10">
-                                    <div class="theme_carousel owl-theme owl-carousel" data-options='{"loop": true, "margin": 0, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true, "autoplayTimeout": 6000, "smartSpeed": 1000, "responsive":{ "0" :{ "items": "1" }, "600" :{ "items" : "1" }, "768" :{ "items" : "2" } , "992":{ "items" : "3" }, "1200":{ "items" : "3" }}}'>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-3.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="highway-drive.html">Highway Driving Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $45 - $170</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="highway-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-4.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="automatic-car-pack.html">Automatic Car Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $25 - $60</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="automatic-car-pack.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-5.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="international-drive.html">For International Drivers</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $80 - $210</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="international-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!--Project Tab-->
-                            <div class="p-tab" id="p-tab-3">
-                                <div class="row row-10">
-                                    <div class="theme_carousel owl-theme owl-carousel" data-options='{"loop": true, "margin": 0, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true, "autoplayTimeout": 6000, "smartSpeed": 1000, "responsive":{ "0" :{ "items": "1" }, "600" :{ "items" : "1" }, "768" :{ "items" : "2" } , "992":{ "items" : "3" }, "1200":{ "items" : "3" }}}'>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-3.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="highway-drive.html">Highway Driving Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $45 - $170</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="highway-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-4.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="automatic-car-pack.html">Automatic Car Lessons</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $25 - $60</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="automatic-car-pack.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12 course-block">
-                                            <div class="inner-box">
-                                                <div class="image"><img src="assets/images/resource/image-5.jpg" alt=""></div>
-                                                <div class="lower-content">
-                                                    <h4><a href="international-drive.html">For International Drivers</a></h4>
-                                                    <div class="text">Sunt culpa qui officia desl mollit anim <br> est laborum. Sed perspiciatis un omnis <br> iste natus error sit voluptatem.</div>
-                                                    <div class="course-info">
-                                                        <div class="instructor">
-                                                            <div class="thumb"><img src="assets/images/resource/author-1.jpg" alt=""></div>
-                                                            <h5>James Thomas</h5>
-                                                            <div class="designation">Instructor</div>
-                                                        </div>
-                                                        <div class="price">
-                                                            <div class="thumb"><img src="assets/images/resource/image-6.jpg" alt=""></div>
-                                                            <h5>Starts From <br> $80 - $210</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div class="link-btn"><a href="international-drive.html" class="theme-btn btn-style-one style-three"><span>View Course Details</span></a></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
                 </div>

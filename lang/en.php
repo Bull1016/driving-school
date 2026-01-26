@@ -28,4 +28,8 @@ return [
     'saturday' => 'Saturday',
     'sunday' => 'Sunday',
     'book_an_appointment_today' => 'Book your lesson today!',
+    'our_courses_text' => 'Our training courses help people of all ages to acquire <br> licensed the experience aute irure dolor incly reprehend <br> erit cepteur sint cat cupidatat non proident.',
+    'instructor' => 'Instructor',
+    'license_a_to_f' => 'License A to F',
+    'license_a_to_f_description' => 'Comprehensive training for obtaining category A to F licenses, with personalized support.',
 ];
