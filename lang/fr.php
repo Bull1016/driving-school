@@ -56,4 +56,9 @@ return [
     'phone' => 'Téléphone',
     'course_youre_interested_in' => 'Cours par lequel vous êtes intéressé',
     'massage' => 'Message',
+    'learning_drive_is_easy_with_us' => 'Apprendre à conduire est facile avec nous',
+    'how_we_works' => 'Comment nous fonctionnons',
+    'choose_a_course_with_right_package' => 'Choisissez un cours avec le bon package',
+    'start_your_course_with_our_instructors' => 'Commencez votre cours avec nos instructeurs',
+    'pass_your_road_test_get_license' => 'Passez votre test de route et obtenez votre permis',
 ];

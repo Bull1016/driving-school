@@ -56,4 +56,9 @@ return [
     'phone' => 'Phone',
     'course_youre_interested_in' => 'Course You\'re Interested In',
     'massage' => 'Massage',
+    'learning_drive_is_easy_with_us' => 'Learning Drive Is Easy With Us',
+    'how_we_works' => 'How We Works',
+    'choose_a_course_with_right_package' => 'Choose a Course With Right Package',
+    'start_your_course_with_our_instructors' => 'Start Your Course With Our Instructors',
+    'pass_your_road_test_get_license' => 'Pass Your Road Test & Get License',
 ];
