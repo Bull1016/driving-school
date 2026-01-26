@@ -206,52 +206,52 @@
         <section class="services-section">
             <div class="auto-container">
                 <div class="row no-gutters">
-                    <div class="service-block-one col-lg-3 col-md-6">
+                    <div class="service-block-one col-lg-4 col-md-6">
                         <div class="inner-box">
                             <div class="icon">
                                 <img src="assets/images/icons/icon-3.png" alt="">
                                 <div class="hover-icon"><img src="assets/images/icons/icon-3.png" alt=""></div>
                             </div>
                             <div class="lower-content">
-                                <h4>Learn Basics Of <br> Driving Safely</h4>
-                                <div class="text">Nunc quam ar pretium quis
+                                <h4><?php echo __("learn_to_drive_safely"); ?></h4>
+                                <!-- <div class="text">Nunc quam ar pretium quis
                                     lobortis sel consequat conse
-                                    tetur diam nuc bibend.</div>
-                                <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div>
+                                    tetur diam nuc bibend.</div> -->
+                                <!-- <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div> -->
                             </div>
                         </div>
                     </div>
-                    <div class="service-block-one col-lg-3 col-md-6">
+                    <div class="service-block-one col-lg-4 col-md-6">
                         <div class="inner-box active">
-                            <div class="icon">
-                                <img src="assets/images/icons/icon-4.png" alt="">
-                                <div class="hover-icon"><img src="assets/images/icons/icon-4.png" alt=""></div>
-                            </div>
-                            <div class="lower-content">
-                                <h4>Virtual Classroom <br> Training Facility</h4>
-                                <div class="text">Nunc quam ar pretium quis
-                                    lobortis sel consequat conse
-                                    tetur diam nuc bibend.</div>
-                                <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="service-block-one col-lg-3 col-md-6">
-                        <div class="inner-box">
                             <div class="icon">
                                 <img src="assets/images/icons/icon-5.png" alt="">
                                 <div class="hover-icon"><img src="assets/images/icons/icon-5.png" alt=""></div>
                             </div>
                             <div class="lower-content">
-                                <h4>Free Informational <br> Videos & Materials</h4>
-                                <div class="text">Nunc quam ar pretium quis
+                                <h4><?php echo __("free_informational_videos_materials"); ?></h4>
+                                <!-- <div class="text">Nunc quam ar pretium quis
                                     lobortis sel consequat conse
-                                    tetur diam nuc bibend.</div>
-                                <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div>
+                                    tetur diam nuc bibend.</div> -->
+                                <!-- <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div> -->
                             </div>
                         </div>
                     </div>
-                    <div class="service-block-one col-lg-3 col-md-6">
+                    <div class="service-block-one col-lg-4 col-md-6">
+                        <div class="inner-box">
+                            <div class="icon">
+                                <img src="assets/images/icons/icon-4.png" alt="">
+                                <div class="hover-icon"><img src="assets/images/icons/icon-4.png" alt=""></div>
+                            </div>
+                            <div class="lower-content">
+                                <h4><?php echo __("driving_training_facility"); ?></h4>
+                                <!-- <div class="text">Nunc quam ar pretium quis
+                                    lobortis sel consequat conse
+                                    tetur diam nuc bibend.</div> -->
+                                <!-- <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div> -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="service-block-one col-lg-3 col-md-6">
                         <div class="inner-box">
                             <div class="icon">
                                 <img src="assets/images/icons/icon-6.png" alt="">
@@ -265,7 +265,7 @@
                                 <div class="read-more-btn"><a href="courses-1.html"><img src="assets/images/icons/icon-13.png" alt=""></a></div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </section>

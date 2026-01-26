@@ -12,6 +12,8 @@ return [
     'learn_more' => 'Learn More',
     'individually_tailored_driving_programs' => 'Individually Tailored Driving Programs Based On Skills',
     'learn_to_drive_safely' => 'Learn to drive safely',
+    'driving_training_facility' => 'Driving Training Facility',
+    'free_informational_videos_materials' => 'Free Informational Videos & Materials',
     'we_are_an_experienced_school' => 'We are an Experienced, Trustworthy, Reliable & Friendly Driving School',
     'our_educational_driving_courses' => 'Our Educational Driving Courses For All Ages',
     'driving_lessons_for_teens' => 'Driving Lessons For Teens',

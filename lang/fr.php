@@ -12,6 +12,8 @@ return [
     'learn_more' => 'En savoir plus',
     'individually_tailored_driving_programs' => 'Programmes de conduite personnalisés basés sur vos compétences',
     'learn_to_drive_safely' => 'Apprendre à conduire en toute sécurité',
+    'driving_training_facility' => 'Formation à la conduite',
+    'free_informational_videos_materials' => 'Vidéos et matériels d\'information gratuits',
     'we_are_an_experienced_school' => 'Nous sommes une auto-école expérimentée, fiable et amicale',
     'our_educational_driving_courses' => 'Nos cours de conduite éducatifs pour tous les âges',
     'driving_lessons_for_teens' => 'Cours de conduite pour adolescents',
