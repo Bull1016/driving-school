@@ -1,15 +1,20 @@
 <?php
 
-function getBrowserLanguage()
-{
-    $lang = 'fr'; // Default
-    if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
-        $lang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
+if (!function_exists('getBrowserLanguage')) {
+    function getBrowserLanguage()
+    {
+        $lang = 'fr'; // Default
+        if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
+            $lang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
+        }
+        return $lang;
     }
-    return $lang;
 }
 
-$currentLang = getBrowserLanguage();
+if (!isset($currentLang)) {
+    $currentLang = getBrowserLanguage();
+}
+
 $availableLangs = ['en', 'fr'];
 
 if (!in_array($currentLang, $availableLangs)) {
@@ -18,8 +23,10 @@ if (!in_array($currentLang, $availableLangs)) {
 
 $translations = include(__DIR__ . "/lang/{$currentLang}.php");
 
-function __($key)
-{
-    global $translations;
-    return isset($translations[$key]) ? $translations[$key] : $key;
+if (!function_exists('__')) {
+    function __($key)
+    {
+        global $translations;
+        return isset($translations[$key]) ? $translations[$key] : $key;
+    }
 }
