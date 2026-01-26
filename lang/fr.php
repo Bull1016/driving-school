@@ -6,7 +6,7 @@ return [
     'pages' => 'Pages',
     'blog' => 'Blog',
     'contact' => 'Contact',
-    'learn_to_drive_call_us' => 'Apprendre à conduire ? Appelez-nous',
+    'learn_to_drive_call_us' => 'Appelez-nous',
     'helping_you_to_make_yourself_an_expert_driver' => 'Vous aider à devenir un conducteur expert',
     'get_enrolled' => 'S\'inscrire',
     'learn_more' => 'En savoir plus',

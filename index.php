@@ -1,5 +1,5 @@
 <?php require_once 'i18n.php'; ?>
-<?php require_once 'variables/main-informations.php'; ?>
+<?php require_once 'variables/informations.php'; ?>
 
 <!DOCTYPE html>
 <html lang="<?php echo $currentLang; ?>">
@@ -71,70 +71,20 @@
                     <div class="inner-container">
                         <!--Logo-->
                         <div class="logo-box">
-                            <div class="logo"><a href="index.html"><img src="assets/images/logo.png" alt=""></a></div>
+                            <div class="logo"><a href="/"><img src="<?php echo $logoLink; ?>" alt="<?php echo $name; ?>"></a></div>
                         </div>
                         <div class="right-column">
                             <!--Nav Box-->
                             <div class="nav-outer">
                                 <!--Mobile Navigation Toggler-->
-                                <div class="mobile-nav-toggler"><img src="assets/images/icons/icon-bar.png" alt=""></div>
-
-                                <!-- Main Menu -->
-                                <nav class="main-menu navbar-expand-md navbar-light">
-                                    <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
-                                        <ul class="navigation">
-                                            <li class="dropdown"><a href="index.html"><?php echo __("home"); ?></a>
-                                                <ul>
-                                                    <li><a href="index.html">Home Page 01</a></li>
-                                                    <li><a href="index-2.html">Home Page 02</a></li>
-                                                </ul>
-                                            </li>
-                                            <li><a href="about.html"><?php echo __("company"); ?></a></li>
-                                            <li class="dropdown"><a href="#">Our Courses</a>
-                                                <ul>
-                                                    <li class="dropdown"><a href="#">Our Courses</a>
-                                                        <ul>
-                                                            <li><a href="courses-1.html">Adults Driving Courses</a></li>
-                                                            <li><a href="courses-2.html">Seniors Driving Courses</a></li>
-                                                            <li><a href="courses-3.html">Teens Driving Courses</a></li>
-                                                        </ul>
-                                                    </li>
-                                                    <li><a href="highway-drive.html">Highway Driving Lesson</a></li>
-                                                    <li><a href="complete-drive.html">Complete Driving Course</a></li>
-                                                    <li><a href="international-drive.html">For International Drivers</a></li>
-                                                    <li><a href="pre-licens.html">Pre-Licensing Course</a></li>
-                                                    <li><a href="defensive-drive.html">Defensive Driving Course</a></li>
-                                                    <li><a href="road-test.html">Road Test Packages</a></li>
-                                                    <li><a href="automatic-car-pack.html">Automatic Car Packages</a></li>
-                                                </ul>
-                                            </li>
-                                            <li class="dropdown"><a href="#"><?php echo __("pages"); ?></a>
-                                                <ul>
-                                                    <li><a href="team.html">Team</a></li>
-                                                    <li><a href="pricing.html">Pricing</a></li>
-                                                    <li><a href="faq.html">FAQ</a></li>
-                                                    <li><a href="404.html">404 Page</a></li>
-                                                </ul>
-                                            </li>
-                                            <li class="dropdown"><a href="#"><?php echo __("blog"); ?></a>
-                                                <ul>
-                                                    <li><a href="blog.html">Blog Grid </a></li>
-                                                    <li><a href="blog-2.html">Blog Classic </a></li>
-                                                    <li><a href="blog-details.html">Blog Details</a></li>
-                                                </ul>
-                                            </li>
-                                            <li><a href="contact.html"><?php echo __("contact"); ?></a></li>
-                                        </ul>
-                                    </div>
-                                </nav>
+                                <div class="mobile-nav-toggler"><img src="assets/images/icons/icon-bar.png" alt="<?php echo $name; ?>"></div>
                             </div>
                             <div class="navbar-right">
-                                <button type="button" class="theme-btn search-toggler"><span class="flaticon-search-1"></span></button>
                                 <div class="contact-info">
                                     <div class="icon"><span class="fas fa-phone-volume"></span></div>
                                     <div class="content">
                                         <h5><?php echo __("learn_to_drive_call_us"); ?></h5>
-                                        <h4><a href="tel:+1(700)3330088">+1 (700) 333 0088</a></h4>
+                                        <h4><a href="tel:<?php echo $phoneNumber; ?>"><?php echo $phoneNumber; ?></a></h4>
                                     </div>
                                 </div>
                             </div>
@@ -151,25 +101,24 @@
                         <div class="inner-container">
                             <!--Logo-->
                             <div class="logo-box">
-                                <div class="logo"><a href="index.html"><img src="assets/images/logo.png" alt=""></a></div>
+                                <div class="logo"><a href="/"><img src="<?php echo $logoLink; ?>" alt="<?php echo $name; ?>"></a></div>
                             </div>
                             <div class="right-column">
                                 <!--Nav Box-->
                                 <div class="nav-outer">
                                     <!--Mobile Navigation Toggler-->
-                                    <div class="mobile-nav-toggler"><img src="assets/images/icons/icon-bar.png" alt=""></div>
+                                    <div class="mobile-nav-toggler"><img src="assets/images/icons/icon-bar.png" alt="<?php echo $name; ?>"></div>
 
                                     <!-- Main Menu -->
                                     <nav class="main-menu navbar-expand-md navbar-light">
                                     </nav>
                                 </div>
                                 <div class="navbar-right">
-                                    <button type="button" class="theme-btn search-toggler"><span class="flaticon-search-1"></span></button>
                                     <div class="contact-info">
                                         <div class="icon"><span class="fas fa-phone-volume"></span></div>
                                         <div class="content">
-                                            <h5>Learn To Drive? Call us</h5>
-                                            <h4><a href="tel:+1(700)3330088">+1 (700) 333 0088</a></h4>
+                                            <h5><?php echo __("learn_to_drive_call_us"); ?></h5>
+                                            <h4><a href="tel:<?php echo $phoneNumber; ?>"><?php echo $phoneNumber; ?></a></h4>
                                         </div>
                                     </div>
                                 </div>
@@ -185,16 +134,15 @@
                 <div class="close-btn"><span class="icon flaticon-remove"></span></div>
 
                 <nav class="menu-box">
-                    <div class="nav-logo"><a href="index.html"><img src="assets/images/logo-2.png" alt="" title=""></a></div>
+                    <div class="nav-logo"><a href="/"><img src="<?php echo $logoLink; ?>" alt="<?php echo $name; ?>"></a></div>
                     <div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
                     <!--Social Links-->
                     <div class="social-links">
                         <ul class="clearfix">
-                            <li><a href="#"><span class="fab fa-twitter"></span></a></li>
-                            <li><a href="#"><span class="fab fa-facebook-square"></span></a></li>
-                            <li><a href="#"><span class="fab fa-pinterest-p"></span></a></li>
-                            <li><a href="#"><span class="fab fa-instagram"></span></a></li>
-                            <li><a href="#"><span class="fab fa-youtube"></span></a></li>
+                            <li><a href="<?php echo $socialLinks['facebook']; ?>"><span class="fab fa-facebook-square"></span></a></li>
+                            <li><a href="<?php echo $socialLinks['twitter']; ?>"><span class="fab fa-twitter"></span></a></li>
+                            <li><a href="<?php echo $socialLinks['instagram']; ?>"><span class="fab fa-instagram"></span></a></li>
+                            <li><a href="<?php echo $socialLinks['linkedin']; ?>"><span class="fab fa-linkedin"></span></a></li>
                         </ul>
                     </div>
                 </nav>
@@ -206,24 +154,6 @@
             </div>
         </header>
         <!-- End Main Header -->
-
-        <!--Search Popup-->
-        <div id="search-popup" class="search-popup">
-            <div class="close-search theme-btn"><span class="flaticon-remove"></span></div>
-            <div class="popup-inner">
-                <div class="overlay-layer"></div>
-                <div class="search-form">
-                    <form method="post" action="index.html">
-                        <div class="form-group">
-                            <fieldset>
-                                <input type="search" class="form-control" name="search-input" value="" placeholder="Search Here" required>
-                                <input type="submit" value="Search Now!" class="theme-btn">
-                            </fieldset>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
 
         <!-- Bnner Section -->
         <section class="banner-section">
