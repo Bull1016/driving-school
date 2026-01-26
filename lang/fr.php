@@ -17,4 +17,5 @@ return [
     'driving_lessons_for_teens' => 'Cours de conduite pour adolescents',
     'driving_lessons_for_adults' => 'Cours de conduite pour adultes',
     'driving_lessons_for_seniors' => 'Cours de conduite pour seniors',
+    'close_preloader' => 'Fermer le préchargeur',
 ];

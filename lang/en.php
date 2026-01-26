@@ -12,9 +12,10 @@ return [
     'learn_more' => 'Learn More',
     'individually_tailored_driving_programs' => 'Individually Tailored Driving Programs Based On Skills',
     'learn_to_drive_safely' => 'Learn to drive safely',
-    'we_are_an_experienced_school' => 'We’re an Experienced, Trustworthy, Reliable & Friendly Driving School',
+    'we_are_an_experienced_school' => 'We are an Experienced, Trustworthy, Reliable & Friendly Driving School',
     'our_educational_driving_courses' => 'Our Educational Driving Courses For All Ages',
     'driving_lessons_for_teens' => 'Driving Lessons For Teens',
     'driving_lessons_for_adults' => 'Driving Lessons For Adults',
     'driving_lessons_for_seniors' => 'Driving Lessons For Seniors',
+    'close_preloader' => 'Close Preloader',
 ];

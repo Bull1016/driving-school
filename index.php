@@ -1,10 +1,12 @@
 <?php require_once 'i18n.php'; ?>
+<?php require_once 'main-informations.php'; ?>
+
 <!DOCTYPE html>
 <html lang="<?php echo $currentLang; ?>">
 
 <head>
     <meta charset="utf-8">
-    <title>Drivega Driving School HTML Template</title>
+    <title><?php echo $name; ?></title>
     <!-- Stylesheets -->
     <link href="assets/css/bootstrap.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
@@ -26,12 +28,11 @@
 </head>
 
 <body>
-
     <div class="page-wrapper">
         <!-- Preloader -->
         <div class="loader-wrap">
             <div class="preloader">
-                <div class="preloader-close">Preloader Close</div>
+                <div class="preloader-close"><?php echo __("close_preloader"); ?></div>
             </div>
             <div class="layer layer-one"><span class="overlay"></span></div>
             <div class="layer layer-two"><span class="overlay"></span></div>
