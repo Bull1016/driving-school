@@ -73,61 +73,8 @@
         <!-- End Funfacts Section -->
 
         <!-- Info form section -->
-        <section class="info-form-section" style="background-image: url(assets/images/background/bg-2.jpg);">
-            <div class="signal-image-one" data-parallax='{"x": -30}'><img src="assets/images/resource/image-1.png" alt=""></div>
-            <div class="signal-image-two" data-parallax='{"x": 30}'><img src="assets/images/resource/image-2.png" alt=""></div>
-            <div class="auto-container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="content-block">
-                            <div class="sec-title light mb-30">
-                                <div class="sub-title">enroll in your lessons today</div>
-                                <h2>Get Appointment With <br> Qualified Instructors</h2>
-                            </div>
-                            <div class="text mb-30">Nunc quam arcu, pretium quis quam sed, laoreet efficitur aliquam lobortis sem consequat consequat imperdiet. Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod tempor incididug ut labore et dolore magna aliqua veniam. </div>
-                            <ul class="list">
-                                <li>Driving school approved online booking</li>
-                                <li>Lessons & courses 7 days a week</li>
-                                <li>Special weekend classes for busy people</li>
-                                <li>Flexibility, Reliability, Patience service</li>
-                                <li>Road Test Preparation with 98% success</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="consult-form">
-                            <h3>Book Your Lessons, Just Fill-In The Form</h3>
-                            <div class="text">Nunc quam ar pretium quis lobortis consequat</div>
-                            <form action="#" class="">
-                                <div class="row">
-                                    <div class="form-group col-md-6">
-                                        <input placeholder="First Name" type="text">
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <input placeholder="Last Name" type="text">
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <input placeholder="Email" type="email">
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <input placeholder="Phone" type="text">
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <input placeholder="Course You’re Interested In" type="text">
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <textarea name="form_message" placeholder="Massage"></textarea>
-                                    </div>
-                                    <div class="form-group col-md-12">
-                                        <button type="submit" class="theme-btn btn-style-one"><span>Get Enrolled</span></button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <?php include 'partials/info-form.php'; ?>
+        <!-- End Info form section -->
 
         <!-- Working Process section -->
         <section class="working-process-section">
