@@ -32,4 +32,6 @@ return [
     'instructor' => 'Instructeur',
     'license_a_to_f' => 'Permis A à F',
     'license_a_to_f_description' => 'Formation complète pour l\'obtention des permis de catégorie A à F, avec un accompagnement personnalisé.',
+    'helps_clients_to_pass_test' => 'Aide les clients à réussir leurs examens',
+    'earn_a_license_on_the_first_try' => 'Obtenez votre permis du premier coup',
 ];

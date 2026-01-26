@@ -60,14 +60,8 @@
         <!-- End Driving Courses section -->
 
         <!-- Feature banner section -->
-        <section class="feature-banner-section">
-            <div class="auto-container">
-                <div class="outer-box" style="background-image: url(assets/images/background/bg-3.jpg);">
-                    <h2>Drivega Helps Clients To Pass Test <br> Earn a License On The First Try</h2>
-                    <h3>Get your <a href="#">FREE Lesson</a> before a road test! </h3>
-                </div>
-            </div>
-        </section>
+        <?php include 'partials/feature.php'; ?>
+        <!-- End Feature banner section -->
 
         <!-- Driving info section -->
         <section class="driving-info-section">
