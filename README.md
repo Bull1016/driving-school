@@ -1,86 +1,36 @@
-# Drivega - Site Web d'Auto-École
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Drivega est un modèle de site web moderne pour une auto-école, conçu pour présenter des services de formation à la conduite, des cours et des informations utiles aux futurs conducteurs. Le projet est multilingue (Français/Anglais) et s'adapte automatiquement à la langue du navigateur de l'utilisateur.
+## Getting Started
 
-## Table des Matières
+First, run the development server:
 
-- [Fonctionnalités](#fonctionnalités)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Installation Locale](#installation-locale)
-  - [Linux (Ubuntu/Debian)](#linux-ubuntudebian)
-  - [Windows](#windows)
-- [Structure du Projet](#structure-du-projet)
-- [Auteur](#auteur)
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## Fonctionnalités
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- **Multilingue** : Support du Français et de l'Anglais avec détection automatique.
-- **Design Responsif** : Entièrement compatible avec les mobiles et tablettes.
-- **Gestion des Variables** : Centralisation des informations (services, tarifs, avis) dans `variables/informations.php`.
-- **Sections Complètes** : Services, À propos, Cours de conduite, Témoignages, FAQ, et Formulaire de contact.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Technologies Utilisées
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-- **PHP** (Core logic)
-- **Bootstrap** (Layout & UI)
-- **jQuery** (Interactions & Plugins)
-- **i18n** (Internationalisation via fichiers de langue)
+## Learn More
 
-## Installation Locale
+To learn more about Next.js, take a look at the following resources:
 
-### Linux (Ubuntu/Debian)
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-#### Option 1 : Serveur intégré PHP (Rapide)
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-1. Ouvrez un terminal dans le dossier du projet.
-2. Lancez le serveur :
-   ```bash
-   php -S localhost:8000
-   ```
-3. Accédez à `http://localhost:8000` dans votre navigateur.
+## Deploy on Vercel
 
-#### Option 2 : Apache (LAMP)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-1. Installez Apache et PHP :
-   ```bash
-   sudo apt update
-   sudo apt install apache2 php libapache2-mod-php
-   ```
-2. Placez le projet dans `/var/www/html/driving-school`.
-3. Donnez les permissions nécessaires :
-   ```bash
-   sudo chown -R www-data:www-data /var/www/html/driving-school
-   ```
-4. Accédez à `http://localhost/driving-school`.
-
-### Windows
-
-#### Option 1 : XAMPP
-
-1. Téléchargez et installez [XAMPP](https://www.apachefriends.org/).
-2. Copiez le dossier du projet dans le répertoire `C:\xampp\htdocs\driving-school`.
-3. Lancez le module **Apache** depuis le panneau de contrôle XAMPP.
-4. Accédez à `http://localhost/driving-school` dans votre navigateur.
-
-#### Option 2 : Serveur intégré PHP
-
-1. Assurez-vous que PHP est installé et ajouté à votre variable d'environnement `PATH`.
-2. Ouvrez PowerShell ou CMD dans le dossier du projet.
-3. Lancez le serveur :
-   ```cmd
-   php -S localhost:8000
-   ```
-4. Accédez à `http://localhost:8000`.
-
-## Structure du Projet
-
-- `index.php` : Point d'entrée principal du site.
-- `i18n.php` : Logique de gestion de la langue.
-- `lang/` : Fichiers de traduction (`fr.php`, `en.php`).
-- `partials/` : Composants réutilisables (header, footer, sections).
-- `variables/` : Fichiers de données (informations de contact, liste des cours).
-- `assets/` : Ressources statiques (CSS, JS, Images).
-
-## Auteur
-
-Développé avec ❤️ pour les auto-écoles.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
