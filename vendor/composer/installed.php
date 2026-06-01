@@ -3,7 +3,7 @@
         'name' => 'bull1016/driving-school',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'fb325a2d3b736aa421f765d658d528e916f7edf6',
+        'reference' => '2d97cd96634feec372274913e6079e50c8128cce',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'bull1016/driving-school' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'fb325a2d3b736aa421f765d658d528e916f7edf6',
+            'reference' => '2d97cd96634feec372274913e6079e50c8128cce',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
