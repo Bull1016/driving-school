@@ -1,0 +1,33 @@
+# =============================================================================
+# .dockerignore - Fichiers exclus du contexte de build Docker
+# =============================================================================
+
+# Git
+.git
+.github
+.gitignore
+
+# Node.js / Next.js (non utilisé en production PHP)
+node_modules
+.next
+next-env.d.ts
+
+# Tests
+tests
+phpunit.xml
+.phpunit.result.cache
+
+# Docker
+Dockerfile
+.dockerignore
+
+# IDE / OS
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
