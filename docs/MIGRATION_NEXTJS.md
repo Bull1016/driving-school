@@ -149,10 +149,17 @@ Seules les fonctions réellement utilisées par la page sont portées :
   - Écart restant : les témoignages ont 3 points (1 par avis) contre 2 chez Owl (1 par page).
 
 ### Phase 5 — Formulaire de réservation
-- [ ] Composant client `BookingForm` avec `useActionState`, champs nommés (`firstName`, `lastName`, `email`, `phone`, `course`, `message`).
-- [ ] Server Action `actions/contact.ts` : validation `zod`, honeypot anti-bot, envoi Resend/nodemailer, messages traduits.
-- [ ] Secrets en env (`RESEND_API_KEY` ou `SMTP_*`, `CONTACT_TO`), documentés dans `.env.example`.
-- [ ] Supprimer `assets/inc/` (PHPMailer + identifiants en clair) et `contact.php`. Si ces identifiants ont servi un jour, les considérer comme compromis.
+- [x] Composant client `BookingForm` avec `useActionState`, champs nommés (`firstName`, `lastName`, `email`, `phone`, `course`, `message`).
+- [x] Server Action `actions/contact.ts` : validation `zod`, honeypot anti-bot, envoi Resend/nodemailer, messages traduits.
+- [x] Secrets en env (`RESEND_API_KEY` ou `SMTP_*`, `CONTACT_TO`), documentés dans `.env.example`.
+- [x] Supprimer `assets/inc/` (PHPMailer + identifiants en clair) et `contact.php`. Si ces identifiants ont servi un jour, les considérer comme compromis.
+- ✅ Fait, avec **Resend** (décision du 2026-12-01).
+  - `src/lib/booking.ts` : liste des champs, schéma zod (prénom, nom, e-mail obligatoires ; téléphone `0-9 + ( ) . -` ; pas de retour à la ligne dans les champs d'une ligne, contre l'injection d'en-têtes). Les erreurs sont des **clés de messages** traduites côté client (`form_error_*`).
+  - `src/app/actions/contact.ts` (`submitBooking`) : honeypot `website` (réponse « succès » sans envoi), validation, envoi via `src/lib/mailer.ts` (`server-only`), `replyTo` = e-mail du client, texte brut uniquement.
+  - `src/components/client/BookingForm.tsx` : `useActionState`, bouton désactivé pendant l'envoi, erreurs sous chaque champ (`aria-invalid`, `aria-describedby`), message global dans une zone `role="status"`, valeurs restaurées après une erreur.
+  - `MAIL_TRANSPORT=log` affiche l'e-mail dans la console au lieu de l'envoyer (dev, futurs tests Playwright). Sans configuration, le formulaire affiche « momentanément indisponible » et le serveur journalise la cause.
+  - Supprimés : `assets/inc/` (PHPMailer) et `contact.php`. ⚠️ Ces fichiers restent dans l'historique git : si les identifiants SMTP qu'ils contenaient ont servi un jour, il faut les changer chez le fournisseur.
+  - Testé (build de prod, `/fr` et `/en`) : formulaire vide, e-mail/téléphone invalides, envoi valide (e-mail journalisé correct), honeypot (rien n'est envoyé), configuration absente. **Pas testé** : un vrai envoi Resend (aucune clé disponible).
 
 ### Phase 6 — SEO, 404, métadonnées
 - [ ] `generateMetadata` par langue (title, description, Open Graph), `alternates.languages` pour les `hreflang`.

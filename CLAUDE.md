@@ -4,7 +4,7 @@
 
 Site vitrine one-page, bilingue FR/EN, en cours de **migration PHP → Next.js**. Le plan de référence est [docs/MIGRATION_NEXTJS.md](docs/MIGRATION_NEXTJS.md) : le suivre phase par phase, cocher les cases au fur et à mesure, et ne pas anticiper les phases suivantes sans le dire.
 
-Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du thème Bootstrap 4, pas de Tailwind/shadcn), déploiement **Render en Docker**. Le transport mail du formulaire (Resend ou nodemailer) reste à choisir en Phase 5.
+Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du thème Bootstrap 4, pas de Tailwind/shadcn), déploiement **Render en Docker**. Formulaire de réservation : Server Action + **Resend**.
 
 ## État actuel — deux sites cohabitent
 
@@ -48,8 +48,9 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 
 ## Sécurité
 
-- `assets/inc/` contient PHPMailer et des **identifiants SMTP en clair** : ne jamais les réutiliser, copier ni afficher. Ils seront supprimés en Phase 5.
+- L'ancien `assets/inc/` (PHPMailer, **identifiants SMTP en clair**) est supprimé mais reste dans l'historique git : ne jamais le restaurer ni en afficher le contenu.
 - Secrets uniquement via variables d'environnement, documentées dans `.env.example` (seul fichier `.env*` commité).
+- Formulaire : en local, `MAIL_TRANSPORT=log` dans `.env.local` affiche les e-mails au lieu de les envoyer. Les erreurs de validation sont des clés `form_error_*` (définies dans `src/lib/booking.ts`), jamais du texte.
 
 ## Git
 

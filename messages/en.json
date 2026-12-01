@@ -76,5 +76,15 @@
     "close_menu": "Close menu",
     "previous": "Previous",
     "next": "Next",
-    "go_to_slide": "Go to slide {number}"
+    "go_to_slide": "Go to slide {number}",
+    "form_sending": "Sending…",
+    "form_success": "Thank you! Your request has been sent; we'll get back to you shortly.",
+    "form_error_required": "This field is required.",
+    "form_error_email": "Invalid email address.",
+    "form_error_phone": "Invalid phone number.",
+    "form_error_too_long": "This field is too long.",
+    "form_error_invalid": "This field contains characters that are not allowed.",
+    "form_error_send": "Sending failed. Please try again in a moment or call us.",
+    "form_error_unavailable": "The form is temporarily unavailable. Please call or email us.",
+    "form_honeypot_label": "Leave this field empty"
 }

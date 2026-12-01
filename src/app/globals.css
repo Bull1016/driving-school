@@ -30,3 +30,31 @@ img {
 .scroll-to-top {
   background-color: transparent;
 }
+
+/* Booking form feedback (the theme has no form-error styles). */
+.consult-form .form-error {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #c0392b;
+}
+
+.consult-form .form-message {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.consult-form .form-message-success {
+  color: #24a88e;
+}
+
+.consult-form [aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

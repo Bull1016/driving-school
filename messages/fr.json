@@ -76,5 +76,15 @@
     "close_menu": "Fermer le menu",
     "previous": "Précédent",
     "next": "Suivant",
-    "go_to_slide": "Aller à la diapositive {number}"
+    "go_to_slide": "Aller à la diapositive {number}",
+    "form_sending": "Envoi en cours…",
+    "form_success": "Merci ! Votre demande a bien été envoyée, nous vous recontactons rapidement.",
+    "form_error_required": "Ce champ est obligatoire.",
+    "form_error_email": "Adresse e-mail invalide.",
+    "form_error_phone": "Numéro de téléphone invalide.",
+    "form_error_too_long": "Ce champ est trop long.",
+    "form_error_invalid": "Ce champ contient des caractères non autorisés.",
+    "form_error_send": "L'envoi a échoué. Réessayez dans un instant ou appelez-nous.",
+    "form_error_unavailable": "Le formulaire est momentanément indisponible. Appelez-nous ou écrivez-nous par e-mail.",
+    "form_honeypot_label": "Ne pas remplir ce champ"
 }

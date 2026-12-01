@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { MessageKey } from "@/content/site";
+import { BookingForm } from "@/components/client/BookingForm";
 import { Parallax } from "@/components/client/Parallax";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
@@ -10,8 +11,7 @@ const highlights: MessageKey[] = [
   "road_test_preparation",
 ];
 
-// Ported from partials/info-form.php. The form is static markup for now:
-// Phase 5 turns it into the BookingForm client component with a Server Action.
+// Ported from partials/info-form.php.
 export function InfoForm() {
   const t = useTranslations();
   return (
@@ -43,36 +43,7 @@ export function InfoForm() {
           <div className="col-lg-6">
             <div className="consult-form">
               <h3>{t("book_your_lessons")}</h3>
-              <form>
-                <div className="row">
-                  <div className="form-group col-md-6">
-                    <input placeholder={t("first_name")} type="text" />
-                  </div>
-                  <div className="form-group col-md-6">
-                    <input placeholder={t("last_name")} type="text" />
-                  </div>
-                  <div className="form-group col-md-6">
-                    <input placeholder={t("email")} type="email" />
-                  </div>
-                  <div className="form-group col-md-6">
-                    <input placeholder={t("phone")} type="text" />
-                  </div>
-                  <div className="form-group col-md-12">
-                    <input
-                      placeholder={t("course_youre_interested_in")}
-                      type="text"
-                    />
-                  </div>
-                  <div className="form-group col-md-12">
-                    <textarea placeholder={t("message")}></textarea>
-                  </div>
-                  <div className="form-group col-md-12">
-                    <button type="submit" className="theme-btn btn-style-one">
-                      <span>{t("get_enrolled")}</span>
-                    </button>
-                  </div>
-                </div>
-              </form>
+              <BookingForm />
             </div>
           </div>
         </div>
