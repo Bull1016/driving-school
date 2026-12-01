@@ -1,0 +1,175 @@
+# Plan de migration PHP → Next.js — Drivega
+
+> Statut : proposition · Cible : Next.js 16 (App Router) + React 19 + TypeScript
+
+## 1. État des lieux
+
+| Élément actuel | Rôle | Remarques |
+|---|---|---|
+| `index.php` | Page unique (one-page) qui inclut 12 partials | Charge ~16 scripts jQuery + 4 CSS |
+| `partials/*.php` | Sections : header, banner, services, about, courses, feature-banner, driving-info, funfacts, info-form, working-process, testimonials, footer, social | ~650 lignes de HTML/PHP |
+| `i18n.php` + `lang/{fr,en}.php` | Langue détectée via `Accept-Language`, défaut `fr`, fonction `__()` | Pas d'URL par langue → mauvais pour le SEO |
+| `variables/informations.php` | Données du site (contact, cours, funfacts, témoignages) | Mélange données et appels `__()` ; clé `title` manquante dans les témoignages |
+| `404.php` | Page d'erreur | Encore le HTML brut du template, non traduit |
+| `contact.php` | Cible du formulaire | **Fichier vide** : le formulaire ne fonctionne pas (inputs sans `name`) |
+| `assets/inc/*.php` + PHPMailer | Envoi de mails du template | **Identifiants SMTP en clair dans le dépôt**, non utilisés → à supprimer, pas à migrer |
+| `assets/css`, `assets/js`, `assets/fonts`, `assets/images` | Thème Bootstrap 4 + plugins jQuery (Swiper, Owl, WOW, appear, parallax, fancybox, isotope…) | Beaucoup de fichiers inutilisés |
+| `tests/I18nTest.php`, `.github/workflows/php.yml` | PHPUnit + CI Composer | |
+| `Dockerfile` | `php:8.3-apache` pour Render (`$PORT`) | |
+
+Restes d'une tentative précédente sur `dev` : `next-env.d.ts`, `.next/`, `node_modules/` (Next 16.2.6) **sans** `package.json`.
+
+### La branche `feat/nextjs-migration-1739465702513421718`
+Elle contient déjà un essai (next-intl, `[locale]`, `proxy.ts`, shadcn/Tailwind, composants `Header`, `Hero`, `Courses`…). Points à retenir :
+- **Réutilisable** : config next-intl (`src/i18n/routing.ts`, `request.ts`, `proxy.ts`), `src/constants/informations.ts`.
+- **À ne pas reprendre tel quel** : elle mélange une refonte shadcn/Tailwind *et* une copie de `script.js` jQuery dans `public/js` ; elle commite `vendor/` (287 fichiers, +116k lignes) ; le `package.json` s'appelle `temp-next-app`.
+
+**Recommandation** : repartir de `dev` sur une nouvelle branche et y reporter (cherry-pick ou copie) uniquement les fichiers i18n et constants de l'ancienne branche.
+
+## 2. Décisions à prendre
+
+1. **Portage fidèle ou refonte ?**
+   - **A — Portage fidèle (recommandé)** : on garde `style.css`/`bootstrap.css` du thème, le rendu reste identique ; on remplace les plugins jQuery par des équivalents React. Risque faible, livrable rapidement.
+   - **B — Refonte Tailwind/shadcn** : ce que faisait l'ancienne branche. Plus propre à terme mais c'est un nouveau design, à faire *après* le portage.
+2. **Envoi des mails du formulaire** : Resend (simple, API key) ou SMTP via `nodemailer`. Les secrets passent en variables d'environnement.
+3. **Hébergement** : rester sur Render en Docker (`output: "standalone"`) ou passer sur Vercel (Dockerfile alors inutile).
+
+Le reste du plan suppose **A + Render/Docker**.
+
+## 3. Architecture cible
+
+```
+src/
+  app/
+    [locale]/
+      layout.tsx          # <html lang>, fonts, CSS globaux, Header/Footer
+      page.tsx            # assemble les sections (Server Component)
+      not-found.tsx       # remplace 404.php
+    actions/contact.ts    # Server Action du formulaire
+    sitemap.ts, robots.ts
+  components/
+    sections/             # 1 fichier par partial PHP
+    client/               # composants "use client" : sliders, compteurs, menu mobile…
+  content/site.ts         # ex variables/informations.php (typé)
+  i18n/routing.ts, request.ts
+  proxy.ts                # détection de langue (Next 16 : remplace middleware.ts)
+messages/fr.json, en.json # ex lang/*.php
+public/                   # ex assets/images, assets/fonts (élagués)
+```
+
+Principes : tout est **Server Component** par défaut ; seules les parties interactives passent en `"use client"` et restent petites (îlots). Aucune dépendance à jQuery.
+
+## 4. Plan par phases
+
+### Phase 0 — Préparation
+- [ ] Nouvelle branche `feat/nextjs` depuis `dev`.
+- [ ] Supprimer les restes orphelins (`.next/`, `node_modules/`, `next-env.d.ts`) puis `create-next-app` (TS, App Router, ESLint, `src/`, sans Tailwind si option A).
+- [ ] `package.json` : nom `drivega`, `engines.node >= 20`, scripts `dev/build/start/lint/typecheck/test`.
+- [ ] Mettre à jour `.gitignore` (`.next/`, `node_modules/`, `.env*.local`, `vendor/`).
+- **Fin de phase** : `npm run dev` affiche une page vide, `npm run build` passe.
+
+### Phase 1 — Internationalisation
+- [ ] Installer `next-intl`, reprendre `routing.ts` (`locales: ['fr','en']`, `defaultLocale: 'fr'`), `request.ts`, `proxy.ts` de l'ancienne branche.
+- [ ] Convertir `lang/fr.php` et `lang/en.php` en `messages/*.json` (script ponctuel `php -r 'echo json_encode(include "lang/fr.php", JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);'`).
+- [ ] Traiter les valeurs contenant du HTML (`<br>`) avec `t.rich()` au lieu de `dangerouslySetInnerHTML`.
+- [ ] Corriger au passage : `first_name`/`last_name` inversés en FR (« Nom »/« Prénom »), clé `massage` → `message`.
+- **Fin de phase** : `/` redirige vers `/fr` ou `/en` selon le navigateur ; `/en` et `/fr` affichent un texte traduit.
+
+### Phase 2 — Contenu et assets
+- [ ] `variables/informations.php` → `src/content/site.ts` avec types (`Course`, `Testimonial`…). Les textes traduisibles deviennent des **clés** (`titleKey`) résolues au rendu, plus d'appel `__()` dans les données.
+- [ ] Traduire les cours encore en anglais en dur, ajouter le `title` manquant des témoignages.
+- [ ] Déplacer `assets/images` et `assets/fonts` vers `public/` ; ne garder que les fichiers réellement référencés (lister via `grep` sur partials + CSS).
+- [ ] CSS : importer `bootstrap.css`, `style.css`, `responsive.css`, `color.css`, `fontawesome-all.css`, `flaticon.css`, `pe-icon-7-stroke.css` dans `layout.tsx` ; corriger les chemins `url(../images/…)`.
+- [ ] Police Barlow via `next/font/google` (supprime le `<link>` Google Fonts).
+
+### Phase 3 — Sections statiques (Server Components)
+Une section = un composant, dans l'ordre de `index.php` :
+
+| Partial | Composant | Interactivité à prévoir |
+|---|---|---|
+| header.php + social.php | `Header`, `SocialLinks` | menu mobile, header sticky → `client/MobileMenu`, `client/StickyHeader` |
+| banner.php | `Banner` | slider Swiper → `client/BannerSlider` |
+| services.php, about.php | `Services`, `About` | — |
+| courses.php | `Courses` | carrousel Owl → `client/Carousel` |
+| feature-banner.php, working-process.php | `FeatureBanner`, `WorkingProcess` | — |
+| driving-info.php, info-form.php | `DrivingInfo`, `InfoForm` | parallaxe (`data-parallax`) → `client/Parallax` ou suppression |
+| funfacts.php | `FunFacts` | compteurs animés → `client/CountUp` |
+| testimonials.php | `Testimonials` | carrousel → `client/Carousel` |
+| footer.php | `Footer` | — |
+
+- Remplacer `<img>` par `next/image` (dimensions explicites, `priority` sur la bannière).
+- Liens `tel:`/`mailto:`/Maps générés depuis `site.ts`.
+
+### Phase 4 — Remplacer jQuery (`script.js`, 750 lignes)
+Seules les fonctions réellement utilisées par la page sont portées :
+
+| Fonction jQuery | Remplacement |
+|---|---|
+| Preloader | état CSS + petit composant client, ou suppression (gain LCP) |
+| Header sticky / scroll-to-top | hook `useScrollY` |
+| Menu mobile (copie du menu dans `.menu-outer`) | composant React qui reçoit la même liste de liens |
+| Swiper bannière | `swiper/react` |
+| Owl Carousel (cours, témoignages) | `embla-carousel-react` (ou Swiper, une seule lib) |
+| WOW.js / animate.css | `IntersectionObserver` + classes CSS existantes |
+| `appear` + compteurs | `CountUp` avec `IntersectionObserver` |
+| parallax-scroll | hook léger sur `scroll` ou suppression |
+| Curseur personnalisé (`.cursor`) | à garder seulement si voulu ; sinon supprimer |
+| fancybox, isotope, countdown, touchspin, ajaxchimp, polyglot, gmaps, mixitup, jquery-ui | **non utilisés** → ne pas migrer |
+
+- **Fin de phase** : plus aucun `<script src="/js/…">`, rendu visuellement identique à la version PHP (comparer captures desktop/mobile).
+
+### Phase 5 — Formulaire de réservation
+- [ ] Composant client `BookingForm` avec `useActionState`, champs nommés (`firstName`, `lastName`, `email`, `phone`, `course`, `message`).
+- [ ] Server Action `actions/contact.ts` : validation `zod`, honeypot anti-bot, envoi Resend/nodemailer, messages traduits.
+- [ ] Secrets en env (`RESEND_API_KEY` ou `SMTP_*`, `CONTACT_TO`), documentés dans `.env.example`.
+- [ ] Supprimer `assets/inc/` (PHPMailer + identifiants en clair) et `contact.php`. Si ces identifiants ont servi un jour, les considérer comme compromis.
+
+### Phase 6 — SEO, 404, métadonnées
+- [ ] `generateMetadata` par langue (title, description, Open Graph), `alternates.languages` pour les `hreflang`.
+- [ ] `not-found.tsx` traduit, réutilisant Header/Footer.
+- [ ] `sitemap.ts`, `robots.ts`, favicon dans `app/`.
+- [ ] `generateStaticParams` sur `[locale]` → page entièrement statique.
+
+### Phase 7 — Tests et CI
+- [ ] Vitest : parité des clés `fr.json`/`en.json` (remplace `I18nTest.php`), validation du schéma du formulaire.
+- [ ] Playwright (smoke) : `/fr` et `/en` s'affichent, redirection selon `Accept-Language`, soumission du formulaire (transport mail mocké), 404.
+- [ ] Remplacer `.github/workflows/php.yml` par `ci.yml` : `npm ci` → `lint` → `typecheck` → `test` → `build`.
+
+### Phase 8 — Déploiement
+- [ ] `next.config.ts` : `output: "standalone"`.
+- [ ] Nouveau `Dockerfile` multi-étapes (`node:22-alpine` : deps → build → runner non-root), `CMD ["node", "server.js"]`, `PORT`/`HOSTNAME=0.0.0.0` lus depuis l'env (Render injecte `PORT`).
+- [ ] Mettre à jour `.dockerignore` (retirer les entrées PHP, ajouter `.env*`).
+- [ ] Déployer sur un service Render de preview, vérifier, puis basculer le service principal.
+
+### Phase 9 — Nettoyage
+- [ ] Supprimer : `*.php`, `partials/`, `lang/`, `variables/`, `tests/*.php`, `composer.*`, `phpunit.xml`, `.phpunit.result.cache`, `vendor/`, `assets/` (après déplacement).
+- [ ] Réécrire le `README.md` (stack, `npm run dev`, variables d'env, déploiement).
+- [ ] Merge `feat/nextjs` → `dev` → `main` ; supprimer l'ancienne branche de migration.
+
+## 5. Risques
+
+| Risque | Parade |
+|---|---|
+| CSS du thème qui dépend du DOM généré par jQuery (menu mobile cloné, classes ajoutées au scroll) | reproduire les mêmes classes depuis React ; comparer les captures |
+| Hydratation : plugins qui touchent le DOM | aucun plugin jQuery conservé ; tout passe par des composants client |
+| SEO : changement d'URL (`/` → `/fr`) | redirection 307 depuis `/` via `proxy.ts`, `hreflang` |
+| Régression visuelle | captures avant/après sur 3 tailles d'écran pour chaque section |
+| Secrets du template déjà commités | suppression + rotation si utilisés ; ne jamais committer `.env` |
+
+## 6. Estimation
+
+| Phase | Charge indicative |
+|---|---|
+| 0–2 Préparation, i18n, contenu | 1 j |
+| 3 Sections | 1–1,5 j |
+| 4 Remplacement jQuery | 1–1,5 j |
+| 5 Formulaire | 0,5 j |
+| 6–7 SEO, tests, CI | 1 j |
+| 8–9 Déploiement, nettoyage | 0,5 j |
+| **Total** | **~5–6 jours** |
+
+## 7. Ressources
+
+Skills déjà disponibles dans cet environnement, utiles pendant l'implémentation :
+- `next-best-practices` — conventions App Router, frontières RSC/client, métadonnées, `next/image`, `next/font`.
+- `vercel-react-best-practices` — performance React/Next.js.
