@@ -12,8 +12,8 @@ Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du t
 |---|---|---|
 | Entrée | `index.php` + `partials/*.php` | `src/app/` |
 | i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` ✅ |
-| Données | `variables/informations.php` | `src/content/site.ts` (Phase 2) |
-| Assets | `assets/{css,js,fonts,images}` | `public/` (élagués, Phase 2) |
+| Données | `variables/informations.php` | `src/content/site.ts` ✅ |
+| Assets | `assets/{css,js,fonts,images}` | `public/` + `src/styles/theme/` ✅ |
 | Tests / CI | PHPUnit, `.github/workflows/php.yml` | Vitest + Playwright, `ci.yml` (Phase 7) |
 | Déploiement | `Dockerfile` php:8.3-apache | Dockerfile Node standalone (Phase 8) |
 
@@ -39,6 +39,7 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 - **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/`. Chaque plugin est remplacé par un composant React (cf. Phase 4) ou supprimé.
 - Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
 - Images via `next/image` avec dimensions explicites ; polices via `next/font`.
+- CSS du thème : `src/styles/theme/*.css` (copies de `assets/css`, chemins réécrits en `/images` et `/fonts`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.
 - Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
 - i18n (next-intl) : routes sous `src/app/[locale]/`, clés plates en snake_case dans `messages/{fr,en}.json` (mêmes clés dans les deux fichiers, typées via `src/global.d.ts`). Chaque layout/page sous `[locale]` appelle `setRequestLocale(locale)` pour rester statique. HTML dans un message → balise appairée (`<br></br>`) + `t.rich`, jamais `dangerouslySetInnerHTML`. Liens internes via `Link` de `@/i18n/navigation`.
 - Code et noms en anglais ; contenu, docs et messages de commit peuvent être en français.

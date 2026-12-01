@@ -1,10 +1,1 @@
-/* Les styles du thème (Bootstrap, style.css…) seront importés en Phase 2. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
+/* Project-level overrides, loaded after the theme (src/styles/theme.css). */

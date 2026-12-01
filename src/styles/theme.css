@@ -1,0 +1,19 @@
+/*
+ * Theme stylesheets from the PHP site (assets/css), in the order the old page
+ * loaded them: bootstrap.css, then style.css's @imports, then style.css itself,
+ * responsive.css and color.css. Paths are rewritten to /images and /fonts (public/).
+ * Plugin CSS not used by the markup (jquery-ui, fancybox, scrollbar, hover,
+ * touchspin, bootstrap-select, rtl, polyglot, stroke-gap) is dropped.
+ * owl.css and swiper.min.css stay until Phase 4 replaces the carousels.
+ */
+@import "./theme/bootstrap.css";
+@import "./theme/fontawesome-all.css";
+@import "./theme/animate.css";
+@import "./theme/custom-animate.css";
+@import "./theme/flaticon.css";
+@import "./theme/pe-icon-7-stroke.css";
+@import "./theme/owl.css";
+@import "./theme/swiper.min.css";
+@import "./theme/style.css";
+@import "./theme/responsive.css";
+@import "./theme/color.css";

@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import { Barlow } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import "@/styles/theme.css";
 import "../globals.css";
+
+// Referenced by style.css as var(--font-barlow).
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-barlow",
+});
 
 export const metadata: Metadata = {
   title: "Drivega",
@@ -23,7 +32,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={barlow.variable}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

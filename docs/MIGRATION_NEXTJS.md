@@ -77,11 +77,17 @@ Principes : tout est **Server Component** par défaut ; seules les parties inter
   ✅ Fait (next-intl 4.16) : `/` → 307 vers `/en` ou `/fr` (défaut `fr` pour les autres langues) ; `/fr` et `/en` prérendus en statique (`generateStaticParams` + `setRequestLocale`). Écarts par rapport à l'ancienne branche : `request.ts` utilise `requestLocale` (l'argument `locale` est obsolète en v4), le matcher du proxy couvre toutes les routes hors fichiers/`_next`, `Link`/`redirect` sont dans `src/i18n/navigation.ts`. Les clés sont typées via `src/global.d.ts`. Corrigé aussi : la valeur anglaise de `massage` était « Massage ». `<br>` devient `<br></br>` dans les JSON, rendu avec `t.rich(key, { br: () => <br /> })`.
 
 ### Phase 2 — Contenu et assets
-- [ ] `variables/informations.php` → `src/content/site.ts` avec types (`Course`, `Testimonial`…). Les textes traduisibles deviennent des **clés** (`titleKey`) résolues au rendu, plus d'appel `__()` dans les données.
-- [ ] Traduire les cours encore en anglais en dur, ajouter le `title` manquant des témoignages.
-- [ ] Déplacer `assets/images` et `assets/fonts` vers `public/` ; ne garder que les fichiers réellement référencés (lister via `grep` sur partials + CSS).
-- [ ] CSS : importer `bootstrap.css`, `style.css`, `responsive.css`, `color.css`, `fontawesome-all.css`, `flaticon.css`, `pe-icon-7-stroke.css` dans `layout.tsx` ; corriger les chemins `url(../images/…)`.
-- [ ] Police Barlow via `next/font/google` (supprime le `<link>` Google Fonts).
+- [x] `variables/informations.php` → `src/content/site.ts` avec types (`Course`, `Testimonial`…). Les textes traduisibles deviennent des **clés** (`titleKey`) résolues au rendu, plus d'appel `__()` dans les données.
+- [x] Traduire les cours encore en anglais en dur, ajouter le `title` manquant des témoignages.
+- [x] Déplacer `assets/images` et `assets/fonts` vers `public/` ; ne garder que les fichiers réellement référencés (lister via `grep` sur partials + CSS).
+- [x] CSS : importer `bootstrap.css`, `style.css`, `responsive.css`, `color.css`, `fontawesome-all.css`, `flaticon.css`, `pe-icon-7-stroke.css` dans `layout.tsx` ; corriger les chemins `url(../images/…)`.
+- [x] Police Barlow via `next/font/google` (supprime le `<link>` Google Fonts).
+- ✅ Fait. Notes :
+  - `site.ts` exporte `site`, `courses`, `funFacts`, `testimonials` ; les clés sont typées (`MessageKey`). Les horaires sont structurés (`openingHours`) et seront formatés au rendu.
+  - Nouveaux messages : `automatic_car_lessons(_description)`, `international_drivers(_description)` (les descriptions lorem ont été remplacées par un vrai texte, à relire).
+  - Témoignages : ce sont des avis clients, donc cités dans leur langue (non traduits). Le `title` est ajouté, mais les trois avis restent des **placeholders du template** à remplacer par de vrais avis.
+  - CSS : copiés dans `src/styles/theme/` et chargés via `src/styles/theme.css` dans l'ordre de l'ancienne page. On garde aussi `animate`, `custom-animate`, `owl`, `swiper.min` jusqu'à la Phase 4. Les plugins absents du markup (jquery-ui, fancybox, scrollbar, hover, touchspin, bootstrap-select, rtl, polyglot, stroke-gap) sont abandonnés.
+  - `public/` : 45 images et 29 polices réellement référencées (sur ~200 + 45). `images/shape/shape-2.jpg` est référencé par `style.css` mais n'existe pas, déjà cassé côté PHP.
 
 ### Phase 3 — Sections statiques (Server Components)
 Une section = un composant, dans l'ordre de `index.php` :
