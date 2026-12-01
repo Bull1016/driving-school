@@ -15,7 +15,7 @@ Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du t
 | Données | `variables/informations.php` | `src/content/site.ts` ✅ |
 | Assets | `assets/{css,js,fonts,images}` | `public/` + `src/styles/theme/` ✅ |
 | Tests / CI | PHPUnit (`tests/I18nTest.php`, plus lancé en CI) | Vitest + Playwright, `ci.yml` ✅ |
-| Déploiement | `Dockerfile` php:8.3-apache | Dockerfile Node standalone (Phase 8) |
+| Déploiement | (ancien Dockerfile php:8.3-apache, remplacé) | `Dockerfile` Node standalone ✅ (déploiement Render à faire) |
 
 Le code PHP sert de **référence visuelle et de contenu** : le lire pour porter une section, ne pas le modifier (sauf suppression prévue par le plan).
 
@@ -28,6 +28,7 @@ npm run lint       # ESLint (flat config, eslint-config-next)
 npm run typecheck  # next typegen && tsc --noEmit
 npm test           # Vitest (tests/unit)
 npm run test:e2e   # build + Playwright (tests/e2e), Chromium requis : npx playwright install chromium
+docker build --build-arg SITE_URL=https://… -t drivega . && docker run -e PORT=10000 -p 10000:10000 drivega
 ```
 
 Avant de considérer une tâche terminée : `lint`, `typecheck`, `test` et `build` doivent passer (c'est le job `check` de `.github/workflows/ci.yml`). Toute nouvelle clé de message va dans **les deux** fichiers de langue, la parité est testée.

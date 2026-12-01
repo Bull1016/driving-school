@@ -187,10 +187,21 @@ Seules les fonctions réellement utilisées par la page sont portées :
   - Vérifié localement : le job `check` complet depuis un `npm ci` propre, et un test unitaire volontairement cassé qui échoue bien. **Les tests Playwright n'ont pas été exécutés localement** (choix de ne pas télécharger Chromium) : leur premier passage se fera en CI. Leurs hypothèses (redirections, libellés, titre, unicité des titres) ont été contrôlées à la main sur le build de prod.
 
 ### Phase 8 — Déploiement
-- [ ] `next.config.ts` : `output: "standalone"`.
-- [ ] Nouveau `Dockerfile` multi-étapes (`node:22-alpine` : deps → build → runner non-root), `CMD ["node", "server.js"]`, `PORT`/`HOSTNAME=0.0.0.0` lus depuis l'env (Render injecte `PORT`).
-- [ ] Mettre à jour `.dockerignore` (retirer les entrées PHP, ajouter `.env*`).
+- [x] `next.config.ts` : `output: "standalone"`.
+- [x] Nouveau `Dockerfile` multi-étapes (`node:22-alpine` : deps → build → runner non-root), `CMD ["node", "server.js"]`, `PORT`/`HOSTNAME=0.0.0.0` lus depuis l'env (Render injecte `PORT`).
+- [x] Mettre à jour `.dockerignore` (retirer les entrées PHP, ajouter `.env*`).
 - [ ] Déployer sur un service Render de preview, vérifier, puis basculer le service principal.
+- ✅ Fait, sauf le déploiement (à faire sur Render, voir ci-dessous).
+  - `Dockerfile` : `node:22-alpine`, 3 étapes (`npm ci` → `next build` → runtime avec seulement `.next/standalone`, `.next/static` et `public`), utilisateur `node` (non-root), `HOSTNAME=0.0.0.0`, `PORT` lu depuis l'environnement. `ARG SITE_URL` / `ARG RENDER_EXTERNAL_URL` pour l'URL absolue au build. `siteUrl` ignore désormais une valeur vide (`||`).
+  - `.dockerignore` réécrit : pas de `.env*`, ni de `node_modules`/`.next`, ni de tests, docs ou fichiers PHP. Contexte de build : 11,7 Mo.
+  - Testé localement (image de 353 Mo) avec `PORT=10000` comme sur Render : `/` → 307 selon la langue, `/fr` `/en` 200, CSS, polices, images et `next/image` (WebP via sharp, cache écrit par `node`), `robots.txt`, `sitemap.xml`, 404, canonical issu du `SITE_URL` de build, envoi du formulaire (e-mail journalisé), Swiper monté, aucune erreur console.
+  - **Reste à faire sur Render** (non fait : je n'ai pas accès au compte) :
+    1. Créer un service web de preview, runtime **Docker**, sur la branche `feat/nextjs`.
+    2. Variables d'environnement : `SITE_URL` (URL publique, utile au build), `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`. Ne **pas** définir `MAIL_TRANSPORT`.
+    3. Health check : `/fr`.
+    4. Vérifier le rendu, puis tester un vrai envoi du formulaire (premier envoi Resend réel).
+    5. Basculer le service principal sur cette configuration.
+    Hypothèse à confirmer au premier build : Render transmet les variables d'environnement comme build args Docker (sinon `SITE_URL` vaudra `RENDER_EXTERNAL_URL` ou `localhost` dans les métadonnées ; à vérifier dans le `<link rel="canonical">`).
 
 ### Phase 9 — Nettoyage
 - [ ] Supprimer : `*.php`, `partials/`, `lang/`, `variables/`, `tests/*.php`, `composer.*`, `phpunit.xml`, `.phpunit.result.cache`, `vendor/`, `assets/` (après déplacement).
