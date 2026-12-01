@@ -1,12 +1,15 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
+import { HeaderShell } from "@/components/client/HeaderShell";
+import { MobileMenuButton } from "@/components/client/MobileMenuButton";
 import { OpeningHours } from "@/components/ui/OpeningHours";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
-// Ported from partials/header.php. Sticky header and mobile menu behaviour
-// arrive in Phase 4; their markup is already here, hidden by the theme CSS.
+// Ported from partials/header.php. The scroll and menu behaviour lives in the
+// small client components HeaderShell and MobileMenuButton. The custom cursor
+// (.nav-overlay) is not ported: it only served a hidden sidebar this page lacks.
 
 function Logo({ priority = false }: { priority?: boolean }) {
   return (
@@ -17,10 +20,11 @@ function Logo({ priority = false }: { priority?: boolean }) {
 }
 
 function MobileNavToggler() {
+  const t = useTranslations();
   return (
-    <div className="mobile-nav-toggler">
-      <ThemeImage src="/images/icons/icon-bar.png" alt={site.name} />
-    </div>
+    <MobileMenuButton action="open" className="mobile-nav-toggler" label={t("open_menu")}>
+      <ThemeImage src="/images/icons/icon-bar.png" alt="" />
+    </MobileMenuButton>
   );
 }
 
@@ -44,8 +48,49 @@ function CallUs() {
 }
 
 export function Header() {
+  const t = useTranslations();
   return (
-    <header className="main-header header-style-one">
+    <HeaderShell
+      sticky={
+        <div className="header-upper">
+          <div className="auto-container">
+            <div className="inner-container">
+              <div className="logo-box">
+                <div className="logo">
+                  <Logo />
+                </div>
+              </div>
+              <div className="right-column">
+                <div className="nav-outer">
+                  <MobileNavToggler />
+                  <nav className="main-menu navbar-expand-md navbar-light"></nav>
+                </div>
+                <CallUs />
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+      after={
+        <div className="mobile-menu">
+          <MobileMenuButton action="close" className="menu-backdrop" />
+          <MobileMenuButton action="close" className="close-btn" label={t("close_menu")}>
+            <span className="icon flaticon-remove"></span>
+          </MobileMenuButton>
+          <nav className="menu-box">
+            <div className="nav-logo">
+              <Logo />
+            </div>
+            <div className="menu-outer"></div>
+            <div className="social-links">
+              <ul className="clearfix">
+                <SocialLinks />
+              </ul>
+            </div>
+          </nav>
+        </div>
+      }
+    >
       {/* Header Top */}
       <div className="header-top">
         <div className="auto-container">
@@ -103,52 +148,6 @@ export function Header() {
           </div>
         </div>
       </div>
-
-      {/* Sticky Header */}
-      <div className="sticky-header">
-        <div className="header-upper">
-          <div className="auto-container">
-            <div className="inner-container">
-              <div className="logo-box">
-                <div className="logo">
-                  <Logo />
-                </div>
-              </div>
-              <div className="right-column">
-                <div className="nav-outer">
-                  <MobileNavToggler />
-                  <nav className="main-menu navbar-expand-md navbar-light"></nav>
-                </div>
-                <CallUs />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div className="mobile-menu">
-        <div className="menu-backdrop"></div>
-        <div className="close-btn">
-          <span className="icon flaticon-remove"></span>
-        </div>
-        <nav className="menu-box">
-          <div className="nav-logo">
-            <Logo />
-          </div>
-          <div className="menu-outer"></div>
-          <div className="social-links">
-            <ul className="clearfix">
-              <SocialLinks />
-            </ul>
-          </div>
-        </nav>
-      </div>
-
-      <div className="nav-overlay">
-        <div className="cursor"></div>
-        <div className="cursor-follower"></div>
-      </div>
-    </header>
+    </HeaderShell>
   );
 }

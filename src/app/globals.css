@@ -5,3 +5,28 @@
 img {
   height: auto;
 }
+
+/* The carousels reuse Owl's nav/dots markup as real <button>s; owl.css only
+   resets them under .owl-carousel, which Swiper doesn't use. */
+.owl-theme .owl-nav button,
+.owl-theme .owl-dots button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+
+/* Same for the banner arrows and scroll-to-top, formerly <div>s. */
+.banner-slider-control,
+.scroll-to-top {
+  padding: 0;
+  font: inherit;
+}
+
+.banner-slider-control {
+  border: none;
+}
+
+.scroll-to-top {
+  background-color: transparent;
+}

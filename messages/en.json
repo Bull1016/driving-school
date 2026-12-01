@@ -19,7 +19,6 @@
     "driving_lessons_for_teens": "Driving Lessons For Teens",
     "driving_lessons_for_adults": "Driving Lessons For Adults",
     "driving_lessons_for_seniors": "Driving Lessons For Seniors",
-    "close_preloader": "Close Preloader",
     "monday": "Monday",
     "tuesday": "Tuesday",
     "wednesday": "Wednesday",
@@ -71,5 +70,11 @@
     "sitemap": "Sitemap",
     "terms_and_conditions": "Terms & Conditions",
     "message": "Message",
-    "opening_hours": "{from} - {to} : {opens} - {closes}"
+    "opening_hours": "{from} - {to} : {opens} - {closes}",
+    "scroll_to_top": "Back to top",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "previous": "Previous",
+    "next": "Next",
+    "go_to_slide": "Go to slide {number}"
 }

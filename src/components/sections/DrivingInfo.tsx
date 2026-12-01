@@ -1,23 +1,23 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/content/site";
+import { Parallax } from "@/components/client/Parallax";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
-// Ported from partials/driving-info.php. `data-parallax` is kept for the
-// Phase 4 parallax hook; it has no effect on its own.
+// Ported from partials/driving-info.php.
 export function DrivingInfo() {
   const t = useTranslations();
   return (
     <section className="driving-info-section">
-      <div className="traffic-cone" data-parallax='{"y": 30}'>
+      <Parallax className="traffic-cone" y={30}>
         <ThemeImage src="/images/resource/image-8.jpg" alt="" />
-      </div>
+      </Parallax>
       <div className="auto-container">
         <div className="row">
           <div className="col-lg-6">
             <div className="image-block">
-              <div className="image" data-parallax='{"x": 50}'>
+              <Parallax className="image" x={50}>
                 <ThemeImage src="/images/resource/image-7.jpg" alt="" />
-              </div>
+              </Parallax>
             </div>
           </div>
           <div className="col-lg-6">
@@ -27,7 +27,8 @@ export function DrivingInfo() {
                   {t("countless_benefits_of", { name: site.name })}
                 </div>
                 <h2>
-                  {t("modern_technologies")} <br /> {t("for_much_easier_driving")}
+                  {t("modern_technologies")} <br />{" "}
+                  {t("for_much_easier_driving")}
                 </h2>
               </div>
               <div className="icon-box">

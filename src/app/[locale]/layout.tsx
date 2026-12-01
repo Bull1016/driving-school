@@ -3,6 +3,7 @@ import { Barlow } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { ScrollToTop } from "@/components/client/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { routing } from "@/i18n/routing";
@@ -42,10 +43,7 @@ export default async function LocaleLayout({
             {children}
             <Footer />
           </div>
-          {/* Shown on scroll by Phase 4; hidden by the theme CSS until then. */}
-          <div className="scroll-to-top scroll-to-target" data-target="html">
-            <span className="flaticon-right-arrow-4"></span>
-          </div>
+          <ScrollToTop />
         </NextIntlClientProvider>
       </body>
     </html>

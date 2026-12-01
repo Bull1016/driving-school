@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { courses } from "@/content/site";
+import { Carousel } from "@/components/client/Carousel";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
-// Ported from partials/courses.php. The Owl carousel (1/2/3 items per row)
-// is replaced by a plain grid until Phase 4 adds client/Carousel.
+// Ported from partials/courses.php.
 export function Courses() {
   const t = useTranslations();
   return (
@@ -32,11 +32,12 @@ export function Courses() {
           <div className="outer-box">
             <div className="p-tabs-content">
               <div className="p-tab active-tab" id="p-tab-1">
-                <div className="row">
-                  {courses.map((course) => (
+                <Carousel
+                  breakpoints={{ 0: 1, 768: 2, 992: 3 }}
+                  items={courses.map((course) => (
                     <div
                       key={course.titleKey}
-                      className="col-lg-4 col-md-6 course-block"
+                      className="col-lg-12 course-block"
                     >
                       <div className="inner-box">
                         <div className="image">
@@ -50,10 +51,15 @@ export function Courses() {
                           <div className="course-info">
                             <div className="instructor">
                               <div className="thumb">
-                                <ThemeImage src={course.instructor.image} alt="" />
+                                <ThemeImage
+                                  src={course.instructor.image}
+                                  alt=""
+                                />
                               </div>
                               <h5>{course.instructor.name}</h5>
-                              <div className="designation">{t("instructor")}</div>
+                              <div className="designation">
+                                {t("instructor")}
+                              </div>
                             </div>
                             <div className="price">
                               <div className="thumb">
@@ -66,7 +72,7 @@ export function Courses() {
                       </div>
                     </div>
                   ))}
-                </div>
+                />
               </div>
             </div>
           </div>

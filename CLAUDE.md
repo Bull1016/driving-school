@@ -36,7 +36,9 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 - Next.js 16 (App Router, Turbopack, `cacheComponents` activé), React 19, TypeScript strict, Node ≥ 20.9. Alias `@/*` → `src/*`.
 - **Next 16 diffère de Next 14/15** : `proxy.ts` remplace `middleware.ts`, `params`/`searchParams` sont des Promises, `LayoutProps<"/">`/`PageProps` sont des types globaux générés. En cas de doute, lire `node_modules/next/dist/docs/` et utiliser le skill `next-best-practices`.
 - Server Components par défaut. `"use client"` uniquement pour de petits îlots interactifs dans `src/components/client/`.
-- **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/`. Chaque plugin est remplacé par un composant React (cf. Phase 4) ou supprimé.
+- Comportements partagés dans `src/lib/hooks.ts` (`useScrolledPast`, `useInViewOnce`, `usePrefersReducedMotion`, `useHydrated`). Toute animation respecte `prefers-reduced-motion` et le HTML serveur doit rester lisible sans JS.
+- Swiper (seule lib de carrousel) lit l'horloge au rendu, ce qui casse le prérendu Cache Components : ne le monter qu'après `useHydrated()`, avec un équivalent statique côté serveur (voir `BannerSlider`, `Carousel`).
+- **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/` (Phase 4 terminée : plus aucun script du thème).
 - Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
 - Images via `<ThemeImage src="/images/…">` (`src/components/ui/`), qui passe à `next/image` la taille réelle tirée de `src/content/image-sizes.ts`. Après ajout d'une image dans `public/images` : `node scripts/gen-image-sizes.mjs`. Polices via `next/font`.
 - CSS du thème : `src/styles/theme/*.css` (copies de `assets/css`, chemins réécrits en `/images` et `/fonts`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.

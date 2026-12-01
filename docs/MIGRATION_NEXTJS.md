@@ -130,6 +130,23 @@ Seules les fonctions réellement utilisées par la page sont portées :
 | fancybox, isotope, countdown, touchspin, ajaxchimp, polyglot, gmaps, mixitup, jquery-ui | **non utilisés** → ne pas migrer |
 
 - **Fin de phase** : plus aucun `<script src="/js/…">`, rendu visuellement identique à la version PHP (comparer captures desktop/mobile).
+- ✅ Fait. Composants client dans `src/components/client/`, hooks dans `src/lib/hooks.ts` :
+  | Fonction jQuery | Remplacement retenu |
+  |---|---|
+  | Preloader | **supprimé** (retardait l'affichage d'~1,5 s ; message `close_preloader` retiré) |
+  | Header sticky / scroll-to-top | `HeaderShell`, `ScrollToTop` (`useScrolledPast(100)`) |
+  | Menu mobile | `MobileMenuButton` (classe `mobile-menu-visible` sur `<body>`, + touche Échap). Le menu principal est vide dans le PHP, il l'est donc aussi ici |
+  | Swiper bannière | `BannerSlider` (`swiper/react` 14) |
+  | Owl Carousel | `Carousel`, **Swiper aussi** (une seule lib) ; réutilise le markup `.owl-theme .owl-nav/.owl-dots` pour garder le style du thème. Les items sont dupliqués (`aria-hidden`) pour que la boucle fonctionne, comme les clones d'Owl |
+  | WOW.js | `Reveal` (IntersectionObserver + classes animate.css) |
+  | appear + compteurs | `CountUp` (le HTML serveur contient la valeur finale) |
+  | parallax-scroll | `Parallax` (transform au scroll, via rAF) |
+  | Curseur personnalisé + `.nav-overlay` | **supprimé** (ne servait qu'à une sidebar cachée absente de la page) |
+  Toutes les animations respectent `prefers-reduced-motion`.
+  - **Piège Next 16** : Swiper React lit l'horloge pendant le rendu, ce que le prérendu Cache Components interdit. `useHydrated()` fait rendre au serveur un markup statique équivalent (1re slide active, colonnes Bootstrap pour les carrousels), puis Swiper prend le relais après l'hydratation. Les pages restent entièrement statiques.
+  - `swiper.min.css` (thème, Swiper v4) est remplacé par `swiper/css`. Comme les boutons de navigation sont maintenant de vrais `<button>`, leurs styles par défaut sont neutralisés dans `globals.css`.
+  - Vérifié contre le PHP à 1400 px en `/en` : hauteurs de section identiques (±1 px), styles calculés identiques pour les flèches et le scroll-to-top. Testés : navigation et autoplay de la bannière, flèches des cours, points des témoignages, header sticky, scroll-to-top, compteurs, révélation, parallaxe, ouverture/fermeture du menu mobile (375 px). Aucune erreur console, aucun `<script>` jQuery.
+  - Écart restant : les témoignages ont 3 points (1 par avis) contre 2 chez Owl (1 par page).
 
 ### Phase 5 — Formulaire de réservation
 - [ ] Composant client `BookingForm` avec `useActionState`, champs nommés (`firstName`, `lastName`, `email`, `phone`, `course`, `message`).

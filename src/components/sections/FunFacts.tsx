@@ -1,9 +1,10 @@
 import { useTranslations } from "next-intl";
 import { funFacts } from "@/content/site";
+import { CountUp } from "@/components/client/CountUp";
+import { Reveal } from "@/components/client/Reveal";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
-// Ported from partials/funfacts.php. Counters show their final value until
-// the animated CountUp arrives in Phase 4 (also better without JS).
+// Ported from partials/funfacts.php.
 export function FunFacts() {
   const t = useTranslations();
   return (
@@ -11,8 +12,11 @@ export function FunFacts() {
       <div className="auto-container">
         <div className="row">
           {funFacts.map(({ labelKey, value, suffix, icon }) => (
-            <div key={labelKey} className="column counter-column col-lg-4 col-md-6">
-              <div className="inner wow fadeInLeft">
+            <div
+              key={labelKey}
+              className="column counter-column col-lg-4 col-md-6"
+            >
+              <Reveal className="inner" animation="fadeInLeft">
                 <div className="icon-outer">
                   <div className="icon">
                     <ThemeImage src={icon} alt="" />
@@ -23,12 +27,12 @@ export function FunFacts() {
                 </div>
                 <div className="content">
                   <div className="count-outer count-box">
-                    <span className="count-text">{value}</span>
+                    <CountUp className="count-text" value={value} />
                     <span>{"key" in suffix ? t(suffix.key) : suffix.text}</span>
                   </div>
                   <div className="text">{t(labelKey)}</div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           ))}
         </div>

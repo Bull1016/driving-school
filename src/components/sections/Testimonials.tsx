@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { testimonials } from "@/content/site";
+import { Carousel } from "@/components/client/Carousel";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
-// Ported from partials/testimonials.php. The Owl carousel (1 item, 2 from
-// 1200px) is replaced by a plain grid until Phase 4 adds client/Carousel.
+// Ported from partials/testimonials.php.
 export function Testimonials() {
   const t = useTranslations();
   return (
@@ -20,30 +20,33 @@ export function Testimonials() {
           </div>
         </div>
         <div className="row">
-          {testimonials.map((review, i) => (
-            <div key={i} className="col-xl-6 testimonial-block">
-              <div className="inner-box">
-                <div className="author-info">
-                  <div className="thumb">
-                    <ThemeImage src={review.image} alt="" />
-                  </div>
-                  <h4>{review.name}</h4>
-                  <div className="location">{review.location}</div>
-                </div>
-                <div className="content">
-                  <div className="rating-info">
-                    <h5>{review.title}</h5>
-                    <div className="rating">
-                      {Array.from({ length: review.rating }, (_, star) => (
-                        <span key={star} className="fas fa-star"></span>
-                      ))}
+          <Carousel
+            breakpoints={{ 0: 1, 1200: 2 }}
+            items={testimonials.map((review, i) => (
+              <div key={i} className="col-lg-12 testimonial-block">
+                <div className="inner-box">
+                  <div className="author-info">
+                    <div className="thumb">
+                      <ThemeImage src={review.image} alt="" />
                     </div>
+                    <h4>{review.name}</h4>
+                    <div className="location">{review.location}</div>
                   </div>
-                  <div className="text">{review.text}</div>
+                  <div className="content">
+                    <div className="rating-info">
+                      <h5>{review.title}</h5>
+                      <div className="rating">
+                        {Array.from({ length: review.rating }, (_, star) => (
+                          <span key={star} className="fas fa-star"></span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="text">{review.text}</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          />
         </div>
       </div>
     </section>

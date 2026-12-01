@@ -4,7 +4,8 @@
  * responsive.css and color.css. Paths are rewritten to /images and /fonts (public/).
  * Plugin CSS not used by the markup (jquery-ui, fancybox, scrollbar, hover,
  * touchspin, bootstrap-select, rtl, polyglot, stroke-gap) is dropped.
- * owl.css and swiper.min.css stay until Phase 4 replaces the carousels.
+ * owl.css still styles the .owl-theme nav/dots that the Swiper carousels reuse;
+ * Swiper's own CSS is imported by the client components.
  */
 @import "./theme/bootstrap.css";
 @import "./theme/fontawesome-all.css";
@@ -13,7 +14,6 @@
 @import "./theme/flaticon.css";
 @import "./theme/pe-icon-7-stroke.css";
 @import "./theme/owl.css";
-@import "./theme/swiper.min.css";
 @import "./theme/style.css";
 @import "./theme/responsive.css";
 @import "./theme/color.css";

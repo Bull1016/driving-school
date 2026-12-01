@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { MessageKey } from "@/content/site";
+import { Parallax } from "@/components/client/Parallax";
 import { ThemeImage } from "@/components/ui/ThemeImage";
 
 const highlights: MessageKey[] = [
@@ -18,12 +19,12 @@ export function InfoForm() {
       className="info-form-section"
       style={{ backgroundImage: "url(/images/background/bg-2.jpg)" }}
     >
-      <div className="signal-image-one" data-parallax='{"x": -30}'>
+      <Parallax className="signal-image-one" x={-30}>
         <ThemeImage src="/images/resource/image-1.png" alt="" />
-      </div>
-      <div className="signal-image-two" data-parallax='{"x": 30}'>
+      </Parallax>
+      <Parallax className="signal-image-two" x={30}>
         <ThemeImage src="/images/resource/image-2.png" alt="" />
-      </div>
+      </Parallax>
       <div className="auto-container">
         <div className="row align-items-center">
           <div className="col-lg-6">
@@ -57,7 +58,10 @@ export function InfoForm() {
                     <input placeholder={t("phone")} type="text" />
                   </div>
                   <div className="form-group col-md-12">
-                    <input placeholder={t("course_youre_interested_in")} type="text" />
+                    <input
+                      placeholder={t("course_youre_interested_in")}
+                      type="text"
+                    />
                   </div>
                   <div className="form-group col-md-12">
                     <textarea placeholder={t("message")}></textarea>

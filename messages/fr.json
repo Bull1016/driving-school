@@ -19,7 +19,6 @@
     "driving_lessons_for_teens": "Cours de conduite pour adolescents",
     "driving_lessons_for_adults": "Cours de conduite pour adultes",
     "driving_lessons_for_seniors": "Cours de conduite pour seniors",
-    "close_preloader": "Fermer le préchargeur",
     "monday": "Lundi",
     "tuesday": "Mardi",
     "wednesday": "Mercredi",
@@ -71,5 +70,11 @@
     "sitemap": "Plan du site",
     "terms_and_conditions": "Conditions générales",
     "message": "Message",
-    "opening_hours": "{from} - {to} : {opens} - {closes}"
+    "opening_hours": "{from} - {to} : {opens} - {closes}",
+    "scroll_to_top": "Remonter en haut de la page",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "go_to_slide": "Aller à la diapositive {number}"
 }
