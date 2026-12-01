@@ -44,6 +44,7 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 - CSS du thème : `src/styles/theme/*.css` (copies de `assets/css`, chemins réécrits en `/images` et `/fonts`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.
 - Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
 - i18n (next-intl) : routes sous `src/app/[locale]/`, clés plates en snake_case dans `messages/{fr,en}.json` (mêmes clés dans les deux fichiers, typées via `src/global.d.ts`). Chaque layout/page sous `[locale]` appelle `setRequestLocale(locale)` pour rester statique. HTML dans un message → balise appairée (`<br></br>`) + `t.rich`, jamais `dangerouslySetInnerHTML`. Liens internes via `Link` de `@/i18n/navigation`.
+- SEO : métadonnées de page via `src/lib/metadata.ts` (une nouvelle page doit fournir `canonical` et `languageAlternates()`). URL absolue : `siteUrl` (`SITE_URL` / `RENDER_EXTERNAL_URL`), lue au build.
 - Code et noms en anglais ; contenu, docs et messages de commit peuvent être en français.
 
 ## Sécurité

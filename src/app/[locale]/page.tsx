@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { use } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/sections/About";
@@ -11,6 +12,14 @@ import { Services } from "@/components/sections/Services";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WorkingProcess } from "@/components/sections/WorkingProcess";
 import type { Locale } from "@/i18n/routing";
+import { homeMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  return homeMetadata(locale as Locale);
+}
 
 // Same section order as index.php (Header and Footer live in the layout).
 export default function Home({ params }: PageProps<"/[locale]">) {

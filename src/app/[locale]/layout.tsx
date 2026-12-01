@@ -6,7 +6,9 @@ import { setRequestLocale } from "next-intl/server";
 import { ScrollToTop } from "@/components/client/ScrollToTop";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { site } from "@/content/site";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site-url";
 import "@/styles/theme.css";
 import "../globals.css";
 
@@ -17,9 +19,10 @@ const barlow = Barlow({
   variable: "--font-barlow",
 });
 
+// Shared defaults; pages add their own title, description and alternates.
 export const metadata: Metadata = {
-  title: "Drivega",
-  description: "Drivega — auto-école",
+  metadataBase: siteUrl,
+  title: site.name,
 };
 
 export function generateStaticParams() {

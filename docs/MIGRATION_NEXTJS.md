@@ -162,10 +162,18 @@ Seules les fonctions réellement utilisées par la page sont portées :
   - Testé (build de prod, `/fr` et `/en`) : formulaire vide, e-mail/téléphone invalides, envoi valide (e-mail journalisé correct), honeypot (rien n'est envoyé), configuration absente. **Pas testé** : un vrai envoi Resend (aucune clé disponible).
 
 ### Phase 6 — SEO, 404, métadonnées
-- [ ] `generateMetadata` par langue (title, description, Open Graph), `alternates.languages` pour les `hreflang`.
-- [ ] `not-found.tsx` traduit, réutilisant Header/Footer.
-- [ ] `sitemap.ts`, `robots.ts`, favicon dans `app/`.
-- [ ] `generateStaticParams` sur `[locale]` → page entièrement statique.
+- [x] `generateMetadata` par langue (title, description, Open Graph), `alternates.languages` pour les `hreflang`.
+- [x] `not-found.tsx` traduit, réutilisant Header/Footer.
+- [x] `sitemap.ts`, `robots.ts`, favicon dans `app/`.
+- [x] `generateStaticParams` sur `[locale]` → page entièrement statique.
+- ✅ Fait.
+  - `src/lib/metadata.ts` (`homeMetadata`) : titre et description traduits (`meta_title`, `meta_description`), `canonical`, `hreflang` fr/en/x-default (→ `/fr`), Open Graph (`fr_FR`/`en_US`, image de la bannière) et carte Twitter.
+  - URL absolue : `SITE_URL`, sinon `RENDER_EXTERNAL_URL` (fourni par Render), sinon `http://localhost:3000` (`src/lib/site-url.ts`). **Lue au build** : la définir dans l'environnement de build Render. Documentée dans `.env.example`.
+  - `sitemap.xml` (les 2 langues avec leurs alternates), `robots.txt`, `app/icon.png` (le favicon du thème remplace celui de Next).
+  - 404 : `[locale]/not-found.tsx` traduit, avec Header/Footer, et `[locale]/[...rest]/page.tsx` qui appelle `notFound()` pour toute URL inconnue sous `/fr` ou `/en`. Une autre langue (`/de`) redirige vers `/fr/de`, puis 404.
+  - `generateStaticParams` était déjà en place (Phase 1).
+  - Vérifié sur le build de prod avec `SITE_URL=https://drivega.example` : balises `<head>` attendues sur `/fr` et `/en`, sitemap et robots corrects, statut 404 + `noindex` sur les URL inconnues, page 404 affichée en FR/EN.
+  - **Limite connue** : avec Cache Components, la 404 d'une URL inconnue est une coquille vide que le navigateur complète en JS. Les robots reçoivent bien un 404 + `noindex`, mais un visiteur sans JS voit une page blanche. `global-not-found` (expérimental, sans langue) ne vaut pas mieux pour l'instant.
 
 ### Phase 7 — Tests et CI
 - [ ] Vitest : parité des clés `fr.json`/`en.json` (remplace `I18nTest.php`), validation du schéma du formulaire.

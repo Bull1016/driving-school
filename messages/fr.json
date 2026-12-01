@@ -86,5 +86,10 @@
     "form_error_invalid": "Ce champ contient des caractères non autorisés.",
     "form_error_send": "L'envoi a échoué. Réessayez dans un instant ou appelez-nous.",
     "form_error_unavailable": "Le formulaire est momentanément indisponible. Appelez-nous ou écrivez-nous par e-mail.",
-    "form_honeypot_label": "Ne pas remplir ce champ"
+    "form_honeypot_label": "Ne pas remplir ce champ",
+    "meta_title": "{name} — Auto-école : permis de conduire et cours de conduite",
+    "meta_description": "{name}, auto-école expérimentée : cours de conduite pour tous les âges, permis A à F, boîte automatique et préparation à l'examen. Réservez votre cours en ligne.",
+    "not_found_title": "Oups ! Cette page est introuvable",
+    "not_found_text": "Désolé, la page que vous cherchez n'existe pas ou a été déplacée.",
+    "not_found_back_home": "Retour à l'accueil"
 }
