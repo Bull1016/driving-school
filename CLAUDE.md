@@ -11,7 +11,7 @@ Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du t
 | | Legacy PHP (à supprimer en Phase 9) | Next.js (cible) |
 |---|---|---|
 | Entrée | `index.php` + `partials/*.php` | `src/app/` |
-| i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` (Phase 1) |
+| i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` ✅ |
 | Données | `variables/informations.php` | `src/content/site.ts` (Phase 2) |
 | Assets | `assets/{css,js,fonts,images}` | `public/` (élagués, Phase 2) |
 | Tests / CI | PHPUnit, `.github/workflows/php.yml` | Vitest + Playwright, `ci.yml` (Phase 7) |
@@ -40,6 +40,7 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 - Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
 - Images via `next/image` avec dimensions explicites ; polices via `next/font`.
 - Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
+- i18n (next-intl) : routes sous `src/app/[locale]/`, clés plates en snake_case dans `messages/{fr,en}.json` (mêmes clés dans les deux fichiers, typées via `src/global.d.ts`). Chaque layout/page sous `[locale]` appelle `setRequestLocale(locale)` pour rester statique. HTML dans un message → balise appairée (`<br></br>`) + `t.rich`, jamais `dangerouslySetInnerHTML`. Liens internes via `Link` de `@/i18n/navigation`.
 - Code et noms en anglais ; contenu, docs et messages de commit peuvent être en français.
 
 ## Sécurité

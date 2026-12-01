@@ -69,11 +69,12 @@ Principes : tout est **Server Component** par défaut ; seules les parties inter
 - **Fin de phase** : `npm run dev` affiche une page vide, `npm run build` passe. ✅ Fait (Next 16.4.6, React 19.3) ; `lint` et `typecheck` passent aussi. `.gitignore` ignore tous les `.env*` sauf `.env.example`.
 
 ### Phase 1 — Internationalisation
-- [ ] Installer `next-intl`, reprendre `routing.ts` (`locales: ['fr','en']`, `defaultLocale: 'fr'`), `request.ts`, `proxy.ts` de l'ancienne branche.
-- [ ] Convertir `lang/fr.php` et `lang/en.php` en `messages/*.json` (script ponctuel `php -r 'echo json_encode(include "lang/fr.php", JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);'`).
-- [ ] Traiter les valeurs contenant du HTML (`<br>`) avec `t.rich()` au lieu de `dangerouslySetInnerHTML`.
-- [ ] Corriger au passage : `first_name`/`last_name` inversés en FR (« Nom »/« Prénom »), clé `massage` → `message`.
+- [x] Installer `next-intl`, reprendre `routing.ts` (`locales: ['fr','en']`, `defaultLocale: 'fr'`), `request.ts`, `proxy.ts` de l'ancienne branche.
+- [x] Convertir `lang/fr.php` et `lang/en.php` en `messages/*.json` (script ponctuel `php -r 'echo json_encode(include "lang/fr.php", JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE);'`).
+- [x] Traiter les valeurs contenant du HTML (`<br>`) avec `t.rich()` au lieu de `dangerouslySetInnerHTML`.
+- [x] Corriger au passage : `first_name`/`last_name` inversés en FR (« Nom »/« Prénom »), clé `massage` → `message`.
 - **Fin de phase** : `/` redirige vers `/fr` ou `/en` selon le navigateur ; `/en` et `/fr` affichent un texte traduit.
+  ✅ Fait (next-intl 4.16) : `/` → 307 vers `/en` ou `/fr` (défaut `fr` pour les autres langues) ; `/fr` et `/en` prérendus en statique (`generateStaticParams` + `setRequestLocale`). Écarts par rapport à l'ancienne branche : `request.ts` utilise `requestLocale` (l'argument `locale` est obsolète en v4), le matcher du proxy couvre toutes les routes hors fichiers/`_next`, `Link`/`redirect` sont dans `src/i18n/navigation.ts`. Les clés sont typées via `src/global.d.ts`. Corrigé aussi : la valeur anglaise de `massage` était « Massage ». `<br>` devient `<br></br>` dans les JSON, rendu avec `t.rich(key, { br: () => <br /> })`.
 
 ### Phase 2 — Contenu et assets
 - [ ] `variables/informations.php` → `src/content/site.ts` avec types (`Course`, `Testimonial`…). Les textes traduisibles deviennent des **clés** (`titleKey`) résolues au rendu, plus d'appel `__()` dans les données.
