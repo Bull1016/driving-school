@@ -1,1 +1,7 @@
 /* Project-level overrides, loaded after the theme (src/styles/theme.css). */
+
+/* next/image sets width/height attributes; keep the aspect ratio wherever the
+   theme only constrains the width (the PHP <img> tags had no attributes). */
+img {
+  height: auto;
+}

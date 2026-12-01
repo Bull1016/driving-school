@@ -36,9 +36,9 @@
     "automatic_car_lessons_description": "Apprenez à conduire sur un véhicule à boîte automatique, à votre rythme, avec un moniteur qui vous accompagne jusqu'à l'examen.",
     "international_drivers": "Pour les conducteurs étrangers",
     "international_drivers_description": "Un accompagnement adapté aux titulaires d'un permis étranger : code de la route local, conduite en conditions réelles et préparation à l'examen.",
-    "helps_clients_to_pass_test": "Aide les clients à réussir leurs examens",
+    "helps_clients_to_pass_test": "{name} aide les clients à réussir leurs examens",
     "earn_a_license_on_the_first_try": "Obtenez votre permis du premier coup",
-    "countless_benefits_of": "Nombreux avantages de",
+    "countless_benefits_of": "Nombreux avantages de {name}",
     "modern_technologies": "Technologies modernes",
     "for_much_easier_driving": "Pour une conduite beaucoup plus facile",
     "learn_from_experienced_teachers": "Apprendre de professeurs expérimentés",
@@ -70,5 +70,6 @@
     "all_rights_reserved": "Tous droits réservés",
     "sitemap": "Plan du site",
     "terms_and_conditions": "Conditions générales",
-    "message": "Message"
+    "message": "Message",
+    "opening_hours": "{from} - {to} : {opens} - {closes}"
 }

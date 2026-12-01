@@ -106,6 +106,12 @@ Une section = un composant, dans l'ordre de `index.php` :
 
 - Remplacer `<img>` par `next/image` (dimensions explicites, `priority` sur la bannière).
 - Liens `tel:`/`mailto:`/Maps générés depuis `site.ts`.
+- ✅ Fait. 12 composants dans `src/components/sections/` (mêmes classes CSS que les partials), Header/Footer dans `[locale]/layout.tsx`, sections dans `[locale]/page.tsx`, `/fr` et `/en` toujours statiques.
+  - Images : `ThemeImage` (`src/components/ui/`) = `next/image` avec la taille réelle, tirée de `src/content/image-sizes.ts`, généré par `node scripts/gen-image-sizes.mjs` (à relancer quand on ajoute une image). `img { height: auto }` dans `globals.css` garde les proportions.
+  - Les messages `helps_clients_to_pass_test` et `countless_benefits_of` prennent `{name}` ; nouveau message `opening_hours`.
+  - État temporaire jusqu'à la Phase 4 : les carrousels (cours, témoignages) sont des grilles Bootstrap statiques, la bannière n'affiche que la 1re slide (`swiper-slide-active` en dur), les compteurs affichent leur valeur finale, le préchargeur n'est pas porté. Le formulaire reste du markup statique jusqu'à la Phase 5.
+  - Vérifié contre le site PHP à 1400 px : hauteurs de section identiques en `/en`, sauf les cours (+8 px, nouvelles descriptions) et les témoignages (grille au lieu du carrousel). Pas d'erreur console, pas de débordement horizontal en 375 px.
+  - Constat : dans le PHP, une `</div>` en trop dans `courses.php` fermait `.page-wrapper` trop tôt ; le markup React est équilibré.
 
 ### Phase 4 — Remplacer jQuery (`script.js`, 750 lignes)
 Seules les fonctions réellement utilisées par la page sont portées :

@@ -38,7 +38,7 @@ Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doive
 - Server Components par défaut. `"use client"` uniquement pour de petits îlots interactifs dans `src/components/client/`.
 - **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/`. Chaque plugin est remplacé par un composant React (cf. Phase 4) ou supprimé.
 - Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
-- Images via `next/image` avec dimensions explicites ; polices via `next/font`.
+- Images via `<ThemeImage src="/images/…">` (`src/components/ui/`), qui passe à `next/image` la taille réelle tirée de `src/content/image-sizes.ts`. Après ajout d'une image dans `public/images` : `node scripts/gen-image-sizes.mjs`. Polices via `next/font`.
 - CSS du thème : `src/styles/theme/*.css` (copies de `assets/css`, chemins réécrits en `/images` et `/fonts`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.
 - Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
 - i18n (next-intl) : routes sous `src/app/[locale]/`, clés plates en snake_case dans `messages/{fr,en}.json` (mêmes clés dans les deux fichiers, typées via `src/global.d.ts`). Chaque layout/page sous `[locale]` appelle `setRequestLocale(locale)` pour rester statique. HTML dans un message → balise appairée (`<br></br>`) + `t.rich`, jamais `dangerouslySetInnerHTML`. Liens internes via `Link` de `@/i18n/navigation`.

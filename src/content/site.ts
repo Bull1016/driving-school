@@ -3,6 +3,7 @@
 // (`*Key`) resolved with next-intl at render time.
 
 import type { Messages } from "next-intl";
+import type { ImageSrc } from "./image-sizes";
 
 export type MessageKey = keyof Messages;
 
@@ -22,9 +23,9 @@ export interface Course {
   descriptionKey: MessageKey;
   /** Displayed as-is, e.g. "$45 - $170". */
   price: string;
-  image: string;
-  priceImage: string;
-  instructor: { name: string; image: string };
+  image: ImageSrc;
+  priceImage: ImageSrc;
+  instructor: { name: string; image: ImageSrc };
   href: string;
 }
 
@@ -33,7 +34,7 @@ export interface FunFact {
   value: number;
   /** Shown after the number: a literal ("%", "+") or a message key. */
   suffix: { text: string } | { key: MessageKey };
-  icon: string;
+  icon: ImageSrc;
 }
 
 /**
@@ -47,7 +48,7 @@ export interface Testimonial {
   rating: 1 | 2 | 3 | 4 | 5;
   title: string;
   text: string;
-  image: string;
+  image: ImageSrc;
 }
 
 export interface SiteInfo {
@@ -58,8 +59,8 @@ export interface SiteInfo {
   phone: string;
   openingHours: { from: Weekday; to: Weekday; opens: string; closes: string };
   socialLinks: Record<SocialNetwork, string>;
-  logo: string;
-  logoWhite: string;
+  logo: ImageSrc;
+  logoWhite: ImageSrc;
 }
 
 export const site: SiteInfo = {
@@ -79,7 +80,7 @@ export const site: SiteInfo = {
   logoWhite: "/images/logo-2.png",
 };
 
-const defaultInstructor = {
+const defaultInstructor: Course["instructor"] = {
   name: "James Thomas",
   image: "/images/resource/author-1.jpg",
 };

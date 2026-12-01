@@ -36,9 +36,9 @@
     "automatic_car_lessons_description": "Learn to drive an automatic car at your own pace, with an instructor who supports you all the way to the test.",
     "international_drivers": "For International Drivers",
     "international_drivers_description": "Tailored support for foreign licence holders: local traffic rules, real-world driving and test preparation.",
-    "helps_clients_to_pass_test": "Helps Clients To Pass Test",
+    "helps_clients_to_pass_test": "{name} Helps Clients To Pass Test",
     "earn_a_license_on_the_first_try": "Earn a License On The First Try",
-    "countless_benefits_of": "Countless Benefits Of",
+    "countless_benefits_of": "Countless Benefits Of {name}",
     "modern_technologies": "Modern Technologies",
     "for_much_easier_driving": "For Much Easier Driving",
     "learn_from_experienced_teachers": "Learn from Experienced Teachers",
@@ -70,5 +70,6 @@
     "all_rights_reserved": "All rights reserved",
     "sitemap": "Sitemap",
     "terms_and_conditions": "Terms & Conditions",
-    "message": "Message"
+    "message": "Message",
+    "opening_hours": "{from} - {to} : {opens} - {closes}"
 }
