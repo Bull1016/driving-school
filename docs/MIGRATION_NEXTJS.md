@@ -62,11 +62,11 @@ Principes : tout est **Server Component** par défaut ; seules les parties inter
 ## 4. Plan par phases
 
 ### Phase 0 — Préparation
-- [ ] Nouvelle branche `feat/nextjs` depuis `dev`.
-- [ ] Supprimer les restes orphelins (`.next/`, `node_modules/`, `next-env.d.ts`) puis `create-next-app` (TS, App Router, ESLint, `src/`, sans Tailwind si option A).
-- [ ] `package.json` : nom `drivega`, `engines.node >= 20`, scripts `dev/build/start/lint/typecheck/test`.
-- [ ] Mettre à jour `.gitignore` (`.next/`, `node_modules/`, `.env*.local`, `vendor/`).
-- **Fin de phase** : `npm run dev` affiche une page vide, `npm run build` passe.
+- [x] Nouvelle branche `feat/nextjs` depuis `dev`.
+- [x] Supprimer les restes orphelins (`.next/`, `node_modules/`, `next-env.d.ts`) puis `create-next-app` (TS, App Router, ESLint, `src/`, sans Tailwind si option A).
+- [x] `package.json` : nom `drivega`, `engines.node >= 20`, scripts `dev/build/start/lint/typecheck/test`.
+- [x] Mettre à jour `.gitignore` (`.next/`, `node_modules/`, `.env*.local`, `vendor/`).
+- **Fin de phase** : `npm run dev` affiche une page vide, `npm run build` passe. ✅ Fait (Next 16.4.6, React 19.3) ; `lint` et `typecheck` passent aussi. `.gitignore` ignore tous les `.env*` sauf `.env.example`.
 
 ### Phase 1 — Internationalisation
 - [ ] Installer `next-intl`, reprendre `routing.ts` (`locales: ['fr','en']`, `defaultLocale: 'fr'`), `request.ts`, `proxy.ts` de l'ancienne branche.

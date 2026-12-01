@@ -1,0 +1,54 @@
+@AGENTS.md
+
+# Drivega — site d'auto-école
+
+Site vitrine one-page, bilingue FR/EN, en cours de **migration PHP → Next.js**. Le plan de référence est [docs/MIGRATION_NEXTJS.md](docs/MIGRATION_NEXTJS.md) : le suivre phase par phase, cocher les cases au fur et à mesure, et ne pas anticiper les phases suivantes sans le dire.
+
+Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du thème Bootstrap 4, pas de Tailwind/shadcn), déploiement **Render en Docker**. Le transport mail du formulaire (Resend ou nodemailer) reste à choisir en Phase 5.
+
+## État actuel — deux sites cohabitent
+
+| | Legacy PHP (à supprimer en Phase 9) | Next.js (cible) |
+|---|---|---|
+| Entrée | `index.php` + `partials/*.php` | `src/app/` |
+| i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` (Phase 1) |
+| Données | `variables/informations.php` | `src/content/site.ts` (Phase 2) |
+| Assets | `assets/{css,js,fonts,images}` | `public/` (élagués, Phase 2) |
+| Tests / CI | PHPUnit, `.github/workflows/php.yml` | Vitest + Playwright, `ci.yml` (Phase 7) |
+| Déploiement | `Dockerfile` php:8.3-apache | Dockerfile Node standalone (Phase 8) |
+
+Le code PHP sert de **référence visuelle et de contenu** : le lire pour porter une section, ne pas le modifier (sauf suppression prévue par le plan).
+
+## Commandes
+
+```bash
+npm run dev        # serveur de dev (Turbopack)
+npm run build      # build de production
+npm run lint       # ESLint (flat config, eslint-config-next)
+npm run typecheck  # next typegen && tsc --noEmit
+npm test           # placeholder jusqu'à la Phase 7 (Vitest)
+```
+
+Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doivent passer.
+
+## Stack et conventions
+
+- Next.js 16 (App Router, Turbopack, `cacheComponents` activé), React 19, TypeScript strict, Node ≥ 20.9. Alias `@/*` → `src/*`.
+- **Next 16 diffère de Next 14/15** : `proxy.ts` remplace `middleware.ts`, `params`/`searchParams` sont des Promises, `LayoutProps<"/">`/`PageProps` sont des types globaux générés. En cas de doute, lire `node_modules/next/dist/docs/` et utiliser le skill `next-best-practices`.
+- Server Components par défaut. `"use client"` uniquement pour de petits îlots interactifs dans `src/components/client/`.
+- **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/`. Chaque plugin est remplacé par un composant React (cf. Phase 4) ou supprimé.
+- Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
+- Images via `next/image` avec dimensions explicites ; polices via `next/font`.
+- Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
+- Code et noms en anglais ; contenu, docs et messages de commit peuvent être en français.
+
+## Sécurité
+
+- `assets/inc/` contient PHPMailer et des **identifiants SMTP en clair** : ne jamais les réutiliser, copier ni afficher. Ils seront supprimés en Phase 5.
+- Secrets uniquement via variables d'environnement, documentées dans `.env.example` (seul fichier `.env*` commité).
+
+## Git
+
+- Travail de migration sur `feat/nextjs` (issue de `dev`). Flux : `feat/nextjs` → `dev` → `main`.
+- L'ancienne branche `feat/nextjs-migration-1739465702513421718` n'est qu'une source de fichiers à reprendre (i18n, constants) — ne pas la merger.
+- `vendor/` est encore suivi par git pour le site PHP ; il sera retiré en Phase 9.

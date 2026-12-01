@@ -1,2 +1,32 @@
-.next/*
-node_modules
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# production
+/build
+
+# env files (only the documented example is committed)
+.env*
+!.env.example
+
+# PHP (legacy, removed in Phase 9)
+/vendor/
+.phpunit.result.cache
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
