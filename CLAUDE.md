@@ -2,22 +2,9 @@
 
 # Drivega — site d'auto-école
 
-Site vitrine one-page, bilingue FR/EN, en cours de **migration PHP → Next.js**. Le plan de référence est [docs/MIGRATION_NEXTJS.md](docs/MIGRATION_NEXTJS.md) : le suivre phase par phase, cocher les cases au fur et à mesure, et ne pas anticiper les phases suivantes sans le dire.
+Site vitrine one-page, bilingue FR/EN, en Next.js. Il a été migré depuis un site PHP/jQuery selon [docs/MIGRATION_NEXTJS.md](docs/MIGRATION_NEXTJS.md) ; le code PHP n'existe plus que dans l'historique git (référence visuelle si besoin : `git show <commit>:partials/…`). Le `README.md` décrit la structure et les variables d'environnement.
 
-Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du thème Bootstrap 4, pas de Tailwind/shadcn), déploiement **Render en Docker**. Formulaire de réservation : Server Action + **Resend**.
-
-## État actuel — deux sites cohabitent
-
-| | Legacy PHP (à supprimer en Phase 9) | Next.js (cible) |
-|---|---|---|
-| Entrée | `index.php` + `partials/*.php` | `src/app/` |
-| i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` ✅ |
-| Données | `variables/informations.php` | `src/content/site.ts` ✅ |
-| Assets | `assets/{css,js,fonts,images}` | `public/` + `src/styles/theme/` ✅ |
-| Tests / CI | PHPUnit (`tests/I18nTest.php`, plus lancé en CI) | Vitest + Playwright, `ci.yml` ✅ |
-| Déploiement | (ancien Dockerfile php:8.3-apache, remplacé) | `Dockerfile` Node standalone ✅ (déploiement Render à faire) |
-
-Le code PHP sert de **référence visuelle et de contenu** : le lire pour porter une section, ne pas le modifier (sauf suppression prévue par le plan).
+Décisions actées : **portage fidèle** du thème Bootstrap 4 (pas de Tailwind/shadcn ; toute refonte visuelle est un chantier à part), déploiement **Render en Docker**, formulaire de réservation en Server Action + **Resend**.
 
 ## Commandes
 
@@ -40,10 +27,10 @@ Avant de considérer une tâche terminée : `lint`, `typecheck`, `test` et `buil
 - Server Components par défaut. `"use client"` uniquement pour de petits îlots interactifs dans `src/components/client/`.
 - Comportements partagés dans `src/lib/hooks.ts` (`useScrolledPast`, `useInViewOnce`, `usePrefersReducedMotion`, `useHydrated`). Toute animation respecte `prefers-reduced-motion` et le HTML serveur doit rester lisible sans JS.
 - Swiper (seule lib de carrousel) lit l'horloge au rendu, ce qui casse le prérendu Cache Components : ne le monter qu'après `useHydrated()`, avec un équivalent statique côté serveur (voir `BannerSlider`, `Carousel`).
-- **Aucune dépendance jQuery** ni copie de `assets/js/*` dans `public/` (Phase 4 terminée : plus aucun script du thème).
-- Une section PHP = un composant dans `src/components/sections/`, en conservant **les mêmes classes CSS** que le partial (le thème en dépend).
+- **Aucune dépendance jQuery** ni script du thème : toute interaction est un composant React.
+- Une section de la page = un composant dans `src/components/sections/`, avec **les classes CSS du thème** (le style en dépend).
 - Images via `<ThemeImage src="/images/…">` (`src/components/ui/`), qui passe à `next/image` la taille réelle tirée de `src/content/image-sizes.ts`. Après ajout d'une image dans `public/images` : `node scripts/gen-image-sizes.mjs`. Polices via `next/font`.
-- CSS du thème : `src/styles/theme/*.css` (copies de `assets/css`, chemins réécrits en `/images` et `/fonts`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.
+- CSS du thème : `src/styles/theme/*.css` (chemins en `/images` et `/fonts`, servis depuis `public/`), chargés par `src/styles/theme.css` dans un ordre qui compte. Ajustements propres au projet dans `src/app/globals.css`, pas dans les fichiers du thème.
 - Pas de texte en dur dans les composants : tout passe par les messages i18n (FR = langue par défaut).
 - i18n (next-intl) : routes sous `src/app/[locale]/`, clés plates en snake_case dans `messages/{fr,en}.json` (mêmes clés dans les deux fichiers, typées via `src/global.d.ts`). Chaque layout/page sous `[locale]` appelle `setRequestLocale(locale)` pour rester statique. HTML dans un message → balise appairée (`<br></br>`) + `t.rich`, jamais `dangerouslySetInnerHTML`. Liens internes via `Link` de `@/i18n/navigation`.
 - SEO : métadonnées de page via `src/lib/metadata.ts` (une nouvelle page doit fournir `canonical` et `languageAlternates()`). URL absolue : `siteUrl` (`SITE_URL` / `RENDER_EXTERNAL_URL`), lue au build.
@@ -57,6 +44,5 @@ Avant de considérer une tâche terminée : `lint`, `typecheck`, `test` et `buil
 
 ## Git
 
-- Travail de migration sur `feat/nextjs` (issue de `dev`). Flux : `feat/nextjs` → `dev` → `main`.
-- L'ancienne branche `feat/nextjs-migration-1739465702513421718` n'est qu'une source de fichiers à reprendre (i18n, constants) — ne pas la merger.
-- `vendor/` est encore suivi par git pour le site PHP ; il sera retiré en Phase 9.
+- Branches : `main` (production), `dev` (intégration) ; travail sur des branches de fonctionnalité qui partent de `dev`.
+- La CI (`.github/workflows/ci.yml`) tourne sur les push et PR vers `main` et `dev`.

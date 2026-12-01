@@ -37,15 +37,3 @@ AGENTS.md
 # Docker
 Dockerfile
 .dockerignore
-
-# Legacy PHP site (removed in Phase 9)
-*.php
-partials
-lang
-variables
-vendor
-assets
-composer.json
-composer.lock
-phpunit.xml
-.phpunit.result.cache

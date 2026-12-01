@@ -1,5 +1,5 @@
 /*
- * Theme stylesheets from the PHP site (assets/css), in the order the old page
+ * Theme stylesheets from the former PHP site (assets/css), in the order the old page
  * loaded them: bootstrap.css, then style.css's @imports, then style.css itself,
  * responsive.css and color.css. Paths are rewritten to /images and /fonts (public/).
  * Plugin CSS not used by the markup (jquery-ui, fancybox, scrollbar, hover,

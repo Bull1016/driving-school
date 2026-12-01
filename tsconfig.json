@@ -37,8 +37,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "vendor",
-    "assets"
+    "node_modules"
   ]
 }

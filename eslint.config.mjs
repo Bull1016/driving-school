@@ -12,9 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Legacy PHP site (removed in Phase 9)
-    "assets/**",
-    "vendor/**",
   ]),
 ]);
 

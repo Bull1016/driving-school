@@ -1,6 +1,6 @@
 # Plan de migration PHP → Next.js — Drivega
 
-> Statut : proposition · Cible : Next.js 16 (App Router) + React 19 + TypeScript
+> Statut : phases 0 à 9 réalisées sur `feat/nextjs` (déploiement Render et merges en attente) · Cible : Next.js 16 (App Router) + React 19 + TypeScript
 
 ## 1. État des lieux
 
@@ -204,9 +204,12 @@ Seules les fonctions réellement utilisées par la page sont portées :
     Hypothèse à confirmer au premier build : Render transmet les variables d'environnement comme build args Docker (sinon `SITE_URL` vaudra `RENDER_EXTERNAL_URL` ou `localhost` dans les métadonnées ; à vérifier dans le `<link rel="canonical">`).
 
 ### Phase 9 — Nettoyage
-- [ ] Supprimer : `*.php`, `partials/`, `lang/`, `variables/`, `tests/*.php`, `composer.*`, `phpunit.xml`, `.phpunit.result.cache`, `vendor/`, `assets/` (après déplacement).
-- [ ] Réécrire le `README.md` (stack, `npm run dev`, variables d'env, déploiement).
+- [x] Supprimer : `*.php`, `partials/`, `lang/`, `variables/`, `tests/*.php`, `composer.*`, `phpunit.xml`, `.phpunit.result.cache`, `vendor/`, `assets/` (après déplacement).
+- [x] Réécrire le `README.md` (stack, `npm run dev`, variables d'env, déploiement).
 - [ ] Merge `feat/nextjs` → `dev` → `main` ; supprimer l'ancienne branche de migration.
+- Fichiers supprimés (1 402 suivis par git) : tout le PHP, `vendor/`, `assets/`, `composer.*`, `phpunit.xml`. Les entrées « legacy » ont été retirées de `.gitignore`, `tsconfig.json`, `eslint.config.mjs` et `.dockerignore`. `CLAUDE.md` décrit l'état final.
+- Vérifié après suppression : lint, typecheck, 106 tests unitaires, build, image Docker reconstruite et servie (`/fr`, `/en`, assets, sitemap, 404).
+- Restent : les merges `feat/nextjs` → `dev` → `main` et la suppression de l'ancienne branche (décision et push par le propriétaire du dépôt), ainsi que le déploiement Render de la Phase 8.
 
 ## 5. Risques
 
