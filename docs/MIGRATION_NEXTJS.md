@@ -176,9 +176,15 @@ Seules les fonctions réellement utilisées par la page sont portées :
   - **Limite connue** : avec Cache Components, la 404 d'une URL inconnue est une coquille vide que le navigateur complète en JS. Les robots reçoivent bien un 404 + `noindex`, mais un visiteur sans JS voit une page blanche. `global-not-found` (expérimental, sans langue) ne vaut pas mieux pour l'instant.
 
 ### Phase 7 — Tests et CI
-- [ ] Vitest : parité des clés `fr.json`/`en.json` (remplace `I18nTest.php`), validation du schéma du formulaire.
-- [ ] Playwright (smoke) : `/fr` et `/en` s'affichent, redirection selon `Accept-Language`, soumission du formulaire (transport mail mocké), 404.
-- [ ] Remplacer `.github/workflows/php.yml` par `ci.yml` : `npm ci` → `lint` → `typecheck` → `test` → `build`.
+- [x] Vitest : parité des clés `fr.json`/`en.json` (remplace `I18nTest.php`), validation du schéma du formulaire.
+- [x] Playwright (smoke) : `/fr` et `/en` s'affichent, redirection selon `Accept-Language`, soumission du formulaire (transport mail mocké), 404.
+- [x] Remplacer `.github/workflows/php.yml` par `ci.yml` : `npm ci` → `lint` → `typecheck` → `test` → `build`.
+- ✅ Fait.
+  - **Vitest** (`npm test`, `tests/unit/`, 106 tests) : parité des clés fr/en, aucun message vide, mêmes `{placeholders}` et balises dans les deux langues (remplace `I18nTest.php`) ; schéma du formulaire (champs obligatoires, e-mail, téléphone, injection d'en-têtes, longueurs, codes d'erreur existants) ; Server Action `submitBooking` (succès, erreurs + valeurs renvoyées, honeypot, Resend non configuré). `server-only` est remplacé par un module vide dans `vitest.config.mts`.
+  - **Playwright** (`npm run test:e2e` = build + tests, `tests/e2e/smoke.spec.ts`) : 9 scénarios × 2 projets (Desktop Chrome, Pixel 7) = 18 tests. Redirection selon `Accept-Language`, `/fr` et `/en`, absence de scripts jQuery, erreurs et envoi du formulaire (`MAIL_TRANSPORT=log`), 404 traduite. Le serveur de test est `next start` sur le port 3100.
+  - **CI** : `.github/workflows/ci.yml` remplace `php.yml`. Job `check` (`npm ci` → lint → typecheck → test → build) et job `e2e` (installe Chromium, build, Playwright ; rapport en artefact en cas d'échec). Node 22, sur push et PR vers `main`/`dev`.
+  - `@types/node` passe en `^22` (exigé par Vitest 5, cohérent avec Node 22).
+  - Vérifié localement : le job `check` complet depuis un `npm ci` propre, et un test unitaire volontairement cassé qui échoue bien. **Les tests Playwright n'ont pas été exécutés localement** (choix de ne pas télécharger Chromium) : leur premier passage se fera en CI. Leurs hypothèses (redirections, libellés, titre, unicité des titres) ont été contrôlées à la main sur le build de prod.
 
 ### Phase 8 — Déploiement
 - [ ] `next.config.ts` : `output: "standalone"`.

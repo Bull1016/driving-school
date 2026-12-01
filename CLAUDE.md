@@ -14,7 +14,7 @@ Décisions actées (cf. §2 du plan) : **portage fidèle** (on garde le CSS du t
 | i18n | `i18n.php`, `lang/{fr,en}.php`, fonction `__()` | `next-intl` + `messages/*.json` ✅ |
 | Données | `variables/informations.php` | `src/content/site.ts` ✅ |
 | Assets | `assets/{css,js,fonts,images}` | `public/` + `src/styles/theme/` ✅ |
-| Tests / CI | PHPUnit, `.github/workflows/php.yml` | Vitest + Playwright, `ci.yml` (Phase 7) |
+| Tests / CI | PHPUnit (`tests/I18nTest.php`, plus lancé en CI) | Vitest + Playwright, `ci.yml` ✅ |
 | Déploiement | `Dockerfile` php:8.3-apache | Dockerfile Node standalone (Phase 8) |
 
 Le code PHP sert de **référence visuelle et de contenu** : le lire pour porter une section, ne pas le modifier (sauf suppression prévue par le plan).
@@ -26,10 +26,11 @@ npm run dev        # serveur de dev (Turbopack)
 npm run build      # build de production
 npm run lint       # ESLint (flat config, eslint-config-next)
 npm run typecheck  # next typegen && tsc --noEmit
-npm test           # placeholder jusqu'à la Phase 7 (Vitest)
+npm test           # Vitest (tests/unit)
+npm run test:e2e   # build + Playwright (tests/e2e), Chromium requis : npx playwright install chromium
 ```
 
-Avant de considérer une tâche terminée : `lint`, `typecheck` et `build` doivent passer.
+Avant de considérer une tâche terminée : `lint`, `typecheck`, `test` et `build` doivent passer (c'est le job `check` de `.github/workflows/ci.yml`). Toute nouvelle clé de message va dans **les deux** fichiers de langue, la parité est testée.
 
 ## Stack et conventions
 
