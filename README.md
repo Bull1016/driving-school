@@ -1,86 +1,87 @@
-# Drivega - Site Web d'Auto-École
+# Drivega — Site web d'auto-école
 
-Drivega est un modèle de site web moderne pour une auto-école, conçu pour présenter des services de formation à la conduite, des cours et des informations utiles aux futurs conducteurs. Le projet est multilingue (Français/Anglais) et s'adapte automatiquement à la langue du navigateur de l'utilisateur.
+Site vitrine d'une auto-école : services, cours, témoignages et formulaire de réservation. Bilingue français/anglais (`/fr`, `/en`), la langue du navigateur choisit la page d'arrivée.
 
-## Table des Matières
+## Stack
 
-- [Fonctionnalités](#fonctionnalités)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Installation Locale](#installation-locale)
-  - [Linux (Ubuntu/Debian)](#linux-ubuntudebian)
-  - [Windows](#windows)
-- [Structure du Projet](#structure-du-projet)
-- [Auteur](#auteur)
+- **Next.js 16** (App Router, Cache Components, sortie `standalone`), **React 19**, **TypeScript**
+- **next-intl** pour l'internationalisation
+- Thème Bootstrap 4 d'origine (CSS dans `src/styles/theme/`), interactions en composants React (Swiper pour les carrousels)
+- Formulaire : Server Action + **zod** + **Resend**
+- Tests : **Vitest** (unitaires) et **Playwright** (smoke tests)
+- Déploiement : image **Docker** sur **Render**
 
-## Fonctionnalités
+## Démarrage
 
-- **Multilingue** : Support du Français et de l'Anglais avec détection automatique.
-- **Design Responsif** : Entièrement compatible avec les mobiles et tablettes.
-- **Gestion des Variables** : Centralisation des informations (services, tarifs, avis) dans `variables/informations.php`.
-- **Sections Complètes** : Services, À propos, Cours de conduite, Témoignages, FAQ, et Formulaire de contact.
+Prérequis : Node.js 22 (≥ 20.9) et npm.
 
-## Technologies Utilisées
+```bash
+npm install
+cp .env.example .env.local   # puis ajuster (MAIL_TRANSPORT=log suffit en local)
+npm run dev                  # http://localhost:3000
+```
 
-- **PHP** (Core logic)
-- **Bootstrap** (Layout & UI)
-- **jQuery** (Interactions & Plugins)
-- **i18n** (Internationalisation via fichiers de langue)
+### Variables d'environnement
 
-## Installation Locale
+| Variable | Rôle |
+|---|---|
+| `SITE_URL` | URL publique du site (métadonnées, `hreflang`, sitemap). Lue **au build**. Sur Render, `RENDER_EXTERNAL_URL` sert de valeur par défaut. |
+| `RESEND_API_KEY` | Clé API Resend pour les e-mails du formulaire. |
+| `CONTACT_FROM` | Expéditeur, sur un domaine vérifié chez Resend (ex. `Drivega <reservation@example.com>`). |
+| `CONTACT_TO` | Destinataire(s) des demandes, séparés par des virgules. |
+| `MAIL_TRANSPORT` | `log` : affiche les e-mails dans la console au lieu de les envoyer (développement, tests). |
 
-### Linux (Ubuntu/Debian)
+Les secrets ne sont jamais commités : seul `.env.example` est suivi par git.
 
-#### Option 1 : Serveur intégré PHP (Rapide)
+## Scripts
 
-1. Ouvrez un terminal dans le dossier du projet.
-2. Lancez le serveur :
-   ```bash
-   php -S localhost:8000
-   ```
-3. Accédez à `http://localhost:8000` dans votre navigateur.
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement (Turbopack) |
+| `npm run build` / `npm start` | Build de production / serveur de production |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Types de routes Next + `tsc --noEmit` |
+| `npm test` | Tests unitaires Vitest (`tests/unit`) |
+| `npm run test:e2e` | Build puis Playwright (`tests/e2e`) ; nécessite `npx playwright install chromium` |
+| `node scripts/gen-image-sizes.mjs` | Régénère `src/content/image-sizes.ts` après ajout d'une image dans `public/images` |
 
-#### Option 2 : Apache (LAMP)
+## Structure
 
-1. Installez Apache et PHP :
-   ```bash
-   sudo apt update
-   sudo apt install apache2 php libapache2-mod-php
-   ```
-2. Placez le projet dans `/var/www/html/driving-school`.
-3. Donnez les permissions nécessaires :
-   ```bash
-   sudo chown -R www-data:www-data /var/www/html/driving-school
-   ```
-4. Accédez à `http://localhost/driving-school`.
+```
+messages/{fr,en}.json        textes traduits (mêmes clés, vérifié par les tests)
+public/                      images et polices du thème
+src/
+  app/
+    [locale]/                layout (Header/Footer), page d'accueil, 404
+    actions/contact.ts       Server Action du formulaire
+    sitemap.ts, robots.ts, icon.png
+  components/
+    sections/                une section de la page = un Server Component
+    client/                  îlots interactifs (carrousels, menu mobile, formulaire…)
+    ui/                      petits composants partagés (ThemeImage, SocialLinks…)
+  content/site.ts            coordonnées, cours, chiffres clés, témoignages
+  i18n/                      routing next-intl, config de requête, navigation
+  lib/                       hooks, schéma du formulaire, envoi d'e-mail, métadonnées
+  proxy.ts                   redirection vers /fr ou /en
+  styles/                    CSS du thème
+tests/unit, tests/e2e        Vitest, Playwright
+```
 
-### Windows
+Pour modifier le contenu : les coordonnées, cours et témoignages sont dans `src/content/site.ts`, les textes dans `messages/*.json` (toujours dans les deux langues).
 
-#### Option 1 : XAMPP
+## Déploiement
 
-1. Téléchargez et installez [XAMPP](https://www.apachefriends.org/).
-2. Copiez le dossier du projet dans le répertoire `C:\xampp\htdocs\driving-school`.
-3. Lancez le module **Apache** depuis le panneau de contrôle XAMPP.
-4. Accédez à `http://localhost/driving-school` dans votre navigateur.
+L'image se construit avec le `Dockerfile` (Node 22 Alpine, serveur `standalone`, utilisateur non-root) :
 
-#### Option 2 : Serveur intégré PHP
+```bash
+docker build --build-arg SITE_URL=https://example.com -t drivega .
+docker run -e PORT=10000 -e MAIL_TRANSPORT=log -p 10000:10000 drivega
+```
 
-1. Assurez-vous que PHP est installé et ajouté à votre variable d'environnement `PATH`.
-2. Ouvrez PowerShell ou CMD dans le dossier du projet.
-3. Lancez le serveur :
-   ```cmd
-   php -S localhost:8000
-   ```
-4. Accédez à `http://localhost:8000`.
+Sur Render : service web en runtime Docker, variables ci-dessus définies dans le dashboard (sans `MAIL_TRANSPORT`), health check sur `/fr`. Render fournit `PORT`.
 
-## Structure du Projet
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance lint, typecheck, tests unitaires et build, puis les tests Playwright, sur chaque push ou PR vers `main` et `dev`.
 
-- `index.php` : Point d'entrée principal du site.
-- `i18n.php` : Logique de gestion de la langue.
-- `lang/` : Fichiers de traduction (`fr.php`, `en.php`).
-- `partials/` : Composants réutilisables (header, footer, sections).
-- `variables/` : Fichiers de données (informations de contact, liste des cours).
-- `assets/` : Ressources statiques (CSS, JS, Images).
+## Historique
 
-## Auteur
-
-Développé avec ❤️ pour les auto-écoles.
+Le site était à l'origine en PHP (`index.php`, partials, jQuery). Il a été migré vers Next.js en suivant [docs/MIGRATION_NEXTJS.md](docs/MIGRATION_NEXTJS.md) ; l'ancienne version reste consultable dans l'historique git.
